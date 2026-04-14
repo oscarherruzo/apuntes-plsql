@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apuntes PL/SQL Avanzado | Oracle 12c/18c</title>
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<header class="top-bar">
+  <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+  <a href="https://nter.es" target="_blank" style="display:flex;align-items:center;text-decoration:none;flex-shrink:0;">
+    <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMzU3LjcyIDEyMC4zNCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgY2xpcC1wYXRoOiB1cmwoI2NsaXBwYXRoKTsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBmaWxsOiBub25lOwogICAgICB9CgogICAgICAuY2xzLTIsIC5jbHMtMywgLmNscy00LCAuY2xzLTUsIC5jbHMtNiwgLmNscy03LCAuY2xzLTggewogICAgICAgIHN0cm9rZS13aWR0aDogMHB4OwogICAgICB9CgogICAgICAuY2xzLTMgewogICAgICAgIGZpbGw6IHVybCgjbGluZWFyLWdyYWRpZW50KTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudC00KTsKICAgICAgICBmaWxsLW9wYWNpdHk6IC4yOwogICAgICB9CgogICAgICAuY2xzLTUgewogICAgICAgIGZpbGw6IHVybCgjbGluZWFyLWdyYWRpZW50LTMpOwogICAgICB9CgogICAgICAuY2xzLTYgewogICAgICAgIGZpbGw6IHVybCgjbGluZWFyLWdyYWRpZW50LTIpOwogICAgICAgIGZpbGwtb3BhY2l0eTogLjM7CiAgICAgIH0KCiAgICAgIC5jbHMtNyB7CiAgICAgICAgZmlsbDogIzIxN2JlZTsKICAgICAgfQoKICAgICAgLmNscy04IHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CiAgICA8L3N0eWxlPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwcGF0aCI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMiIgeD0iLjE3IiB3aWR0aD0iOTYuNDYiIGhlaWdodD0iMTIwIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQiIHgxPSIxNi4wOCIgeTE9IjM4OTguMzEiIHgyPSIxNi4wOCIgeTI9IjM5ODkuMjciIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA0MDA1LjUzKSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yNSIgc3RvcC1jb2xvcj0iI2VjNjgzZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkMTNiNWYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0yIiB4MT0iMTYuMDgiIHkxPSIzOTI4LjgiIHgyPSIxNi4wOCIgeTI9IjQwMDUuMTkiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA0MDA1LjUzKSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0zIiB4MT0iMTQuODIiIHkxPSIzOTkzLjkxIiB4Mj0iODEuNjEiIHkyPSIzODk2LjU0IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNDAwNS41Mykgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMjUiIHN0b3AtY29sb3I9IiNkMTNiNWYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjE3YmVlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQtNCIgeDE9IjQ2LjMxIiB5MT0iMzk0OC4yMiIgeDI9IjgwLjA3IiB5Mj0iMzg5NS4xIiB4bGluazpocmVmPSIjbGluZWFyLWdyYWRpZW50LTIiLz4KICA8L2RlZnM+CiAgPGcgaWQ9IkxheWVyXzEtMiIgZGF0YS1uYW1lPSJMYXllciAxIj4KICAgIDxnPgogICAgICA8ZyBjbGFzcz0iY2xzLTEiPgogICAgICAgIDxnPgogICAgICAgICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNMzIuMTYsMTAxLjc4TDAsMTIwLjM0VjE4LjlMMzIuMTUuMzR2MTAxLjQ0WiIvPgogICAgICAgICAgPHBhdGggY2xhc3M9ImNscy02IiBkPSJNMzIuMTYsMTAxLjc4TDAsMTIwLjM0VjE4LjlMMzIuMTUuMzR2MTAxLjQ0WiIvPgogICAgICAgICAgPHBhdGggY2xhc3M9ImNscy01IiBkPSJNOTYuNDYsMTAxLjc4bC0zMi4xNiwxOC41NkwwLDE4LjksMzIuMTUuMzRsNjQuMzEsMTAxLjQ0WiIvPgogICAgICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNOTYuNDYsMTAxLjc4bC0zMi4xNiwxOC41NkwwLDE4LjksMzIuMTUuMzRsNjQuMzEsMTAxLjQ0WiIvPgogICAgICAgICAgPHBhdGggY2xhc3M9ImNscy03IiBkPSJNOTYuNDYsMTAxLjc4bC0zMi4xNiwxOC41NlYxOC45TDk2LjQ2LjM0djEwMS40NFoiLz4KICAgICAgICA8L2c+CiAgICAgIDwvZz4KICAgICAgPGc+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy04IiBkPSJNMzA1LjI4LDgzLjQ0Yy01LjA0LDQuMzQtMTAuMzYsNi4xNi0xNS41NCw2LjE2LTkuMSwwLTE3Ljc4LTUuNi0yMy45NC0xMy44NmwzOC4zNi0yNC4wOGMwLTE1LjgyLTExLjYyLTIzLjEtMjQuNjQtMjMuMS0xNi4xLDAtMzQuMTYsMTEuMzQtMzQuMTYsMzEuOTIsMCwyNS4wNiwxNi41MiwzOC45MiwzMy40NiwzOC45Miw5Ljk0LDAsMjAuMTYtNC45LDI3LjE2LTE1LjRsLS43LS41NlpNMjU2LjQyLDQ4Ljg2YzAtOS44LDUuMzItMTQuNywxMS45LTE0LjcsOC4xMiwwLDE4LjM0LDcuNDIsMjIuOTYsMjEuODRsLTI3LjMsMTcuMDhjLTQuNjItNy4xNC03LjU2LTE1LjgyLTcuNTYtMjQuMjJaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy04IiBkPSJNMzMwLjcsNTEuOGMzLjc4LTEyLjE4LDE0LjE0LTIyLjY4LDI3LjAyLTIyLjY4djE0Ljg0Yy0xNi44LS45OC0yNy4wMiw0Ljc2LTI3LjAyLDE4Ljc2djM1LjI4aC0xNi4xVjMyLjQ4bDE1LjgyLTMuMzZoLjI4djIyLjY4WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtOCIgZD0iTTI0MS44OSw4NS44MmwxLjI2Ljg0Yy01LjMyLDkuMS0xMi44OCwxMi44OC0xOS43NCwxMi44OC05LjM4LDAtMTcuNjQtNy0xNy42NC0xNy42NFYxNi41MmwxNS44Mi0xMi42aC4yOHYyNi4xOGgxOC42MnYzLjA4aC0xOC42MnY0NS41YzAsOC44Miw0LjA2LDE0LjE0LDkuMjQsMTQuMTQsMy4zNiwwLDcuMjgtMi4yNCwxMC43OC03WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtOCIgZD0iTTE0Ni40MSw0NC44YzUuODgtMTEuMiwxNS4xMi0xNi4yNCwyMy45NC0xNi4yNCwxMi40NiwwLDI0LjA4LDkuOTQsMjQuMDgsMjYuMDR2NDMuNGgtMTYuMXYtNDAuMzJjMC0xNC44NC02LjcyLTIyLjEyLTE0LjQyLTIyLjEyLTYuMTYsMC0xMy4xNiw0LjktMTcuNSwxNC40MnY0OC4wMmgtMTYuMVYzMi40OGwxNS44Mi0zLjM2aC4yOHYxNS42OFoiLz4KICAgICAgPC9nPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Nter Tech Services" style="height:30px;display:block;">
+  </a>
+  <span style="width:1px;height:22px;background:var(--border-accent);flex-shrink:0;margin:0 4px;"></span>
+  <span class="logo">PL/SQL</span>
+  <span class="badge">Avanzado</span>
+  <input type="text" id="searchBox" placeholder="Buscar en los apuntes..." oninput="handleSearch(this.value)">
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+<a href="#apuntes-maestros-plsql-avanzado-oracle-12c18c" class="nav-h1">APUNTES MAESTROS
+— PL/SQL AVANZADO (Oracle 12c/18c...</a>
+<a href="#seccion-1-introduccion" class="nav-h1">SECCION 1: INTRODUCCION</a>
+<a href="#seccion-2-dependencias-entre-objetos" class="nav-h1">SECCION 2: DEPENDENCIAS
+ENTRE OBJETOS</a>
+<a href="#qué-son-las-dependencias" class="nav-h2">2.1 ¿Qué son las dependencias?</a>
+<a href="#tipos-de-dependencias" class="nav-h2">2.2 Tipos de dependencias</a>
+<a href="#vistas-del-diccionario-de-datos-para-consultar-dependencias" class="nav-h2">2.3
+Vistas del diccionario de datos para consultar...</a>
+<a href="#objetos-inválidos" class="nav-h2">2.4 Objetos inválidos</a>
+<a href="#ejemplo-práctico-dependencia-directa" class="nav-h2">2.5 Ejemplo práctico:
+dependencia directa</a>
+<a href="#ejemplo-práctico-dependencia-indirecta" class="nav-h2">2.6 Ejemplo práctico:
+dependencia indirecta</a>
+<a href="#ver-jerarquía-completa-de-dependencias-con-deptree" class="nav-h2">2.7 Ver
+jerarquía completa de dependencias con DEP...</a>
+<a href="#consulta-jerárquica-avanzada-con-start-with-connect-by" class="nav-h2">2.8
+Consulta jerárquica avanzada con START WITH / ...</a>
+<a href="#ejemplo-completo-de-procedimiento-con-dependencias" class="nav-h2">2.9 Ejemplo
+completo de procedimiento con dependen...</a>
+<a href="#seccion-3-cursores-variables-ref-cursors" class="nav-h1">SECCION 3: CURSORES
+VARIABLES (REF CURSORS)</a>
+<a href="#qué-es-un-cursor-variable-ref-cursor" class="nav-h2">3.1 ¿Qué es un cursor
+variable (REF CURSOR)?</a>
+<a href="#sintaxis-para-declarar-un-ref-cursor" class="nav-h2">3.2 Sintaxis para declarar
+un REF CURSOR</a>
+<a href="#ejemplo-básico-ref-cursor-débil" class="nav-h2">3.3 Ejemplo básico: REF CURSOR
+débil</a>
+<a href="#reutilizar-un-ref-cursor-para-diferentes-consultas" class="nav-h2">3.4
+Reutilizar un REF CURSOR para diferentes consu...</a>
+<a href="#recorrer-todas-las-filas-con-un-ref-cursor-y-while" class="nav-h2">3.5 Recorrer
+todas las filas con un REF CURSOR y W...</a>
+<a href="#ref-cursor-fuerte-strong-con-tipo-de-retorno" class="nav-h2">3.6 REF CURSOR
+fuerte (strong): con tipo de retorn...</a>
+<a href="#ref-cursor-dentro-de-un-paquete-uso-avanzado" class="nav-h2">3.7 REF CURSOR
+dentro de un paquete (uso avanzado)</a>
+<a href="#asignar-un-ref-cursor-a-otro-ambos-apuntan-al-mismo-cursor" class="nav-h2">3.8
+Asignar un REF CURSOR a otro (ambos apuntan al...</a>
+<a href="#sys_refcursor-el-tipo-predefinido-por-oracle" class="nav-h2">3.9 SYS_REFCURSOR:
+el tipo predefinido por Oracle</a>
+<a href="#función-que-devuelve-un-sys_refcursor" class="nav-h2">3.10 Función que devuelve
+un SYS_REFCURSOR</a>
+<a href="#ref-cursor-dentro-de-un-paquete-con-función-de-cálculo" class="nav-h2">3.11 REF
+CURSOR dentro de un paquete con función d...</a>
+<a href="#seccion-4-colecciones" class="nav-h1">SECCION 4: COLECCIONES</a>
+<a href="#parte-a-index-by-tables-tablas-asociativas" class="nav-h2">PARTE A: INDEX BY
+TABLES (Tablas Asociativas)</a>
+<a href="#a.1-qué-es-una-index-by-table" class="nav-h3">4A.1 ¿Qué es una INDEX BY
+TABLE?</a>
+<a href="#a.2-sintaxis-de-declaración" class="nav-h3">4A.2 Sintaxis de declaración</a>
+<a href="#a.3-ejemplo-básico-asignación-directa-de-valores" class="nav-h3">4A.3 Ejemplo
+básico: asignación directa de valores</a>
+<a href="#a.4-cargar-datos-desde-un-cursor-a-una-index-by-table" class="nav-h3">4A.4
+Cargar datos desde un cursor a una INDEX BY T...</a>
+<a href="#a.5-cargar-filas-completas-rowtype-desde-un-cursor" class="nav-h3">4A.5 Cargar
+filas completas (%ROWTYPE) desde un cu...</a>
+<a href="#a.6-bulk-collect-cargar-datos-masivamente-mucho-más-eficiente" class="nav-h3">4A.6
+BULK COLLECT: cargar datos masivamente (mucho...</a>
+<a href="#a.7-bulk-collect-con-record-personalizado-y-funciones-de-colección" class="nav-h3">4A.7
+BULK COLLECT con RECORD personalizado y funci...</a>
+<a href="#a.8-resumen-de-métodos-de-colección" class="nav-h3">4A.8 Resumen de métodos de
+colección</a>
+<a href="#parte-b-varrays-variable-size-arrays" class="nav-h2">PARTE B: VARRAYS
+(Variable-Size Arrays)</a>
+<a href="#b.1-qué-es-un-varray" class="nav-h3">4B.1 ¿Qué es un VARRAY?</a>
+<a href="#b.2-sintaxis-de-declaración" class="nav-h3">4B.2 Sintaxis de declaración</a>
+<a href="#b.3-ejemplo-básico-con-constructor" class="nav-h3">4B.3 Ejemplo básico con
+constructor</a>
+<a href="#b.4-métodos-de-varray-count-limit-extend" class="nav-h3">4B.4 Métodos de
+VARRAY: COUNT, LIMIT, EXTEND</a>
+<a href="#b.5-varray-con-bulk-collect" class="nav-h3">4B.5 VARRAY con BULK COLLECT</a>
+<a href="#b.6-varray-cargado-con-cursor-y-extend" class="nav-h3">4B.6 VARRAY cargado con
+cursor y EXTEND</a>
+<a href="#b.7-varray-con-métodos-first-last-next-exists" class="nav-h3">4B.7 VARRAY con
+métodos FIRST, LAST, NEXT, EXISTS</a>
+<a href="#b.8-varray-a-nivel-de-base-de-datos-create-type" class="nav-h3">4B.8 VARRAY a
+nivel de base de datos (CREATE TYPE)</a>
+<a href="#b.9-varray-como-columna-de-una-tabla" class="nav-h3">4B.9 VARRAY como columna
+de una tabla</a>
+<a href="#parte-c-nested-tables-tablas-anidadas" class="nav-h2">PARTE C: NESTED TABLES
+(Tablas Anidadas)</a>
+<a href="#c.1-qué-es-una-nested-table" class="nav-h3">4C.1 ¿Qué es una NESTED TABLE?</a>
+<a href="#c.2-sintaxis" class="nav-h3">4C.2 Sintaxis</a>
+<a href="#c.3-ejemplo-básico-con-bulk-collect" class="nav-h3">4C.3 Ejemplo básico con
+BULK COLLECT</a>
+<a href="#c.4-nested-table-con-delete-y-huecos-sparse" class="nav-h3">4C.4 NESTED TABLE
+con DELETE y huecos (sparse)</a>
+<a href="#c.5-nested-table-a-nivel-de-base-de-datos" class="nav-h3">4C.5 NESTED TABLE a
+nivel de base de datos</a>
+<a href="#c.6-nested-table-como-columna-de-tabla-con-store-as" class="nav-h3">4C.6 NESTED
+TABLE como columna de tabla (con STORE...</a>
+<a href="#c.7-nested-table-con-tipos-object-para-columnas-complejas" class="nav-h3">4C.7
+NESTED TABLE con tipos OBJECT (para columnas ...</a>
+<a href="#seccion-5-lobs-large-objects" class="nav-h1">SECCION 5: LOBS (Large
+Objects)</a>
+<a href="#qué-son-los-lobs" class="nav-h2">5.1 ¿Qué son los LOBs?</a>
+<a href="#crear-tablas-con-columnas-lob" class="nav-h2">5.2 Crear tablas con columnas
+LOB</a>
+<a href="#empty_clob-y-empty_blob" class="nav-h2">5.3 EMPTY_CLOB() y EMPTY_BLOB()</a>
+<a href="#directory-conectar-oracle-con-ficheros-del-sistema-operativo" class="nav-h2">5.4
+DIRECTORY: conectar Oracle con ficheros del si...</a>
+<a href="#bfile-y-bfilename-referenciar-ficheros-externos" class="nav-h2">5.5 BFILE y
+BFILENAME: referenciar ficheros extern...</a>
+<a href="#procedimiento-para-cargar-clientes-con-bfile" class="nav-h2">5.6 Procedimiento
+para cargar clientes con BFILE</a>
+<a href="#dbms_lob-el-paquete-para-trabajar-con-lobs" class="nav-h2">5.7 DBMS_LOB: el
+paquete para trabajar con LOBs</a>
+<a href="#función-que-obtiene-el-tamaño-de-un-fichero-bfile" class="nav-h3">5.7.1 Función
+que obtiene el tamaño de un fichero ...</a>
+<a href="#loadfromfile-cargar-un-fichero-externo-en-un-blob-de-la-tabla" class="nav-h3">5.7.2
+LOADFROMFILE: cargar un fichero externo en u...</a>
+<a href="#read-leer-datos-de-un-lob" class="nav-h3">5.7.3 READ: leer datos de un LOB</a>
+<a href="#write-escribir-datos-en-un-lob" class="nav-h3">5.7.4 WRITE: escribir datos en
+un LOB</a>
+<a href="#substr-e-instr-funciones-sql-sobre-lobs" class="nav-h3">5.7.5 SUBSTR e INSTR:
+funciones SQL sobre LOBs</a>
+<a href="#manejo-de-excepciones-con-lobs" class="nav-h3">5.7.6 Manejo de excepciones con
+LOBs</a>
+<a href="#seccion-6-plsql-nativo" class="nav-h1">SECCION 6: PL/SQL NATIVO</a>
+<a href="#qué-es-la-compilación-nativa-de-plsql" class="nav-h2">6.1 ¿Qué es la
+compilación nativa de PL/SQL?</a>
+<a href="#parámetros-de-configuración" class="nav-h2">6.2 Parámetros de
+configuración</a>
+<a href="#ejemplo-comparativo-código-plsql-intensivo" class="nav-h2">6.3 Ejemplo
+comparativo: código PL/SQL intensivo</a>
+<a href="#ejemplo-con-plsql-nativo-escribiendo-en-fichero" class="nav-h2">6.4 Ejemplo con
+PL/SQL nativo escribiendo en fiche...</a>
+<a href="#seccion-7-sobrecarga-de-procedimientos-en-plsql" class="nav-h1">SECCION 7:
+SOBRECARGA DE PROCEDIMIENTOS EN PL/SQL</a>
+<a href="#qué-es-la-sobrecarga-overloading" class="nav-h2">7.1 ¿Qué es la sobrecarga
+(overloading)?</a>
+<a href="#ejemplo-completo-de-sobrecarga" class="nav-h2">7.2 Ejemplo completo de
+sobrecarga</a>
+<a href="#ejemplo-avanzado-suma_salarios-sobrecargada" class="nav-h2">7.3 Ejemplo
+avanzado: SUMA_SALARIOS sobrecargada</a>
+<a href="#seccion-8-sql-dinamico-en-plsql" class="nav-h1">SECCION 8: SQL DINAMICO EN
+PL/SQL</a>
+<a href="#qué-es-el-sql-dinámico" class="nav-h2">8.1 ¿Qué es el SQL dinámico?</a>
+<a href="#parte-a-execute-immediate-sql-dinámico-nativo" class="nav-h2">PARTE A: EXECUTE
+IMMEDIATE (SQL Dinámico Nativo)</a>
+<a href="#a.1-sintaxis-básica" class="nav-h3">8A.1 Sintaxis básica</a>
+<a href="#a.2-authid-current_user-vs-authid-definer" class="nav-h3">8A.2 AUTHID
+CURRENT_USER vs AUTHID DEFINER</a>
+<a href="#a.3-ejemplo-crear-tablas-dinámicamente" class="nav-h3">8A.3 Ejemplo: crear
+tablas dinámicamente</a>
+<a href="#a.4-ejemplo-mejorado-con-depuración" class="nav-h3">8A.4 Ejemplo mejorado con
+depuración</a>
+<a href="#a.5-sqlrowcount-con-dml-dinámico" class="nav-h3">8A.5 SQL%ROWCOUNT con DML
+dinámico</a>
+<a href="#a.6-dml-dinámico-con-condición-variable" class="nav-h3">8A.6 DML dinámico con
+condición variable</a>
+<a href="#a.7-using-variables-bind-importantisimo-para-rendimiento-y-seguridad" class="nav-h3">8A.7
+USING: variables bind (IMPORTANTISIMO para re...</a>
+<a href="#a.8-execute-immediate-con-bulk-collect-into-y-using" class="nav-h3">8A.8
+EXECUTE IMMEDIATE con BULK COLLECT INTO y USI...</a>
+<a href="#a.9-execute-immediate-con-ref-cursor" class="nav-h3">8A.9 EXECUTE IMMEDIATE con
+REF CURSOR</a>
+<a href="#a.10-paquete-gest_emple-con-sql-dinámico" class="nav-h3">8A.10 Paquete
+GEST_EMPLE con SQL dinámico</a>
+<a href="#parte-b-dbms_sql" class="nav-h2">PARTE B: DBMS_SQL</a>
+<a href="#b.1-qué-es-dbms_sql" class="nav-h3">8B.1 ¿Qué es DBMS_SQL?</a>
+<a href="#b.2-flujo-de-trabajo-con-dbms_sql" class="nav-h3">8B.2 Flujo de trabajo con
+DBMS_SQL</a>
+<a href="#b.3-ejemplo-crear-una-tabla-con-dbms_sql" class="nav-h3">8B.3 Ejemplo: crear
+una tabla con DBMS_SQL</a>
+<a href="#b.4-bind_variable-enlazar-valores-a-placeholders" class="nav-h3">8B.4
+BIND_VARIABLE: enlazar valores a placeholders</a>
+<a href="#b.5-bind_array-inserción-masiva-con-arrays" class="nav-h3">8B.5 BIND_ARRAY:
+inserción masiva con arrays</a>
+<a href="#b.6-select-con-dbms_sql-define_column-fetch_rows-column_value" class="nav-h3">8B.6
+SELECT con DBMS_SQL: DEFINE_COLUMN + FETCH_RO...</a>
+<a href="#b.7-select-múltiple-recorrer-varias-filas-con-loop" class="nav-h3">8B.7 SELECT
+múltiple: recorrer varias filas con LO...</a>
+<a href="#seccion-9-cache-con-plsql-result-caching" class="nav-h1">SECCION 9: CACHE CON
+PL/SQL — RESULT CACHING</a>
+<a href="#qué-es-el-result-caching" class="nav-h2">9.1 ¿Qué es el Result Caching?</a>
+<a href="#configuración-del-result-cache" class="nav-h2">9.2 Configuración del Result
+Cache</a>
+<a href="#paquete-dbms_result_cache" class="nav-h2">9.3 Paquete DBMS_RESULT_CACHE</a>
+<a href="#hint-result_cache-en-consultas-sql" class="nav-h2">9.4 HINT RESULT_CACHE en
+consultas SQL</a>
+<a href="#result_cache-en-funciones-plsql" class="nav-h2">9.5 RESULT_CACHE en funciones
+PL/SQL</a>
+<a href="#result_cache-dentro-de-un-paquete" class="nav-h2">9.6 RESULT_CACHE dentro de un
+paquete</a>
+<a href="#seccion-10-dbms_trace-depurar-plsql" class="nav-h1">SECCION 10: DBMS_TRACE —
+DEPURAR PL/SQL</a>
+<a href="#qué-es-dbms_trace" class="nav-h2">10.1 ¿Qué es DBMS_TRACE?</a>
+<a href="#flujo-de-trabajo-para-usar-dbms_trace" class="nav-h2">10.2 Flujo de trabajo
+para usar DBMS_TRACE</a>
+<a href="#tipos-de-traza-disponibles" class="nav-h2">10.3 Tipos de traza disponibles</a>
+<a href="#ejemplo-completo-paso-a-paso" class="nav-h2">10.4 Ejemplo completo paso a
+paso</a>
+<a href="#quitar-el-modo-debug-tras-depurar" class="nav-h2">10.5 Quitar el modo DEBUG
+tras depurar</a>
+<a href="#seccion-11-triggers-de-esquema-y-de-base-de-datos" class="nav-h1">SECCION 11:
+TRIGGERS DE ESQUEMA Y DE BASE DE DATOS</a>
+<a href="#qué-son-los-triggers-no-dml" class="nav-h2">11.1 ¿Qué son los triggers
+no-DML?</a>
+<a href="#tipos-de-triggers-ddl-schema" class="nav-h2">11.2 Tipos de triggers DDL
+(Schema)</a>
+<a href="#sintaxis-de-triggers-ddl" class="nav-h2">11.3 Sintaxis de triggers DDL</a>
+<a href="#funciones-de-atributo-disponibles-en-triggers" class="nav-h2">11.4 Funciones de
+atributo disponibles en triggers</a>
+<a href="#ejemplo-auditar-borrado-de-objetos-nivel-schema" class="nav-h2">11.5 Ejemplo:
+auditar borrado de objetos (nivel SC...</a>
+<a href="#trigger-a-nivel-de-database-requiere-system" class="nav-h2">11.6 Trigger a
+nivel de DATABASE (requiere SYSTEM)</a>
+<a href="#tipos-de-triggers-system" class="nav-h2">11.7 Tipos de triggers SYSTEM</a>
+<a href="#ejemplo-auditar-todos-los-logins" class="nav-h2">11.8 Ejemplo: auditar todos
+los logins</a>
+<a href="#ejemplo-capturar-todos-los-errores-del-servidor" class="nav-h2">11.9 Ejemplo:
+capturar todos los errores del servi...</a>
+<a href="#seccion-12-ofuscacion-del-codigo-plsql" class="nav-h1">SECCION 12: OFUSCACION
+DEL CODIGO PL/SQL</a>
+<a href="#qué-es-la-ofuscación-wrapping" class="nav-h2">12.1 ¿Qué es la ofuscación
+(wrapping)?</a>
+<a href="#dos-formas-de-ofuscar" class="nav-h2">12.2 Dos formas de ofuscar</a>
+<a href="#utilidad-wrap-línea-de-comandos" class="nav-h3">Utilidad WRAP (línea de
+comandos)</a>
+<a href="#paquete-dbms_ddl" class="nav-h3">Paquete DBMS_DDL</a>
+<a href="#ejemplo-verificar-código-ofuscado" class="nav-h2">12.3 Ejemplo: verificar
+código ofuscado</a>
+<a href="#resumen-final-de-buenas-practicas" class="nav-h1">RESUMEN FINAL DE BUENAS
+PRACTICAS</a>
+
+</aside>
+
+<main class="main" id="content">
+
+<div class="hero">
+  <h1 style="border:none;margin:0;padding:0;">Apuntes Maestros<br>PL/SQL Avanzado</h1>
+  <p>Oracle 12c / 18c — Curso Udemy Apasoft Training</p>
+  <p style="font-size:13px;margin-top:4px;">Esquema HR: EMPLOYEES, DEPARTMENTS, REGIONS, JOBS, COUNTRIES, LOCATIONS</p>
+  <span class="tag">12 secciones &middot; 126 conceptos &middot; 70+ ejemplos con codigo</span>
+</div>
+
+<h1 id="apuntes-maestros-plsql-avanzado-oracle-12c18c">APUNTES MAESTROS
+— PL/SQL AVANZADO (Oracle 12c/18c)</h1>
+<p>Curso completo de Udemy — Apasoft Training Tablas utilizadas:
+EMPLOYEES, DEPARTMENTS, REGIONS, JOBS, COUNTRIES, LOCATIONS (esquema
+HR)</p>
+<hr />
+<hr />
+<h1 id="seccion-1-introduccion">SECCION 1: INTRODUCCION</h1>
+<p>Las prácticas de este curso se realizan sobre el esquema HR (Human
+Resources) de Oracle, que viene preinstalado en las bases de datos
+Oracle de ejemplo. Las tablas principales son:</p>
+<ul>
+<li>EMPLOYEES: datos de empleados (EMPLOYEE_ID, FIRST_NAME, LAST_NAME,
+SALARY, DEPARTMENT_ID, JOB_ID, HIRE_DATE…)</li>
+<li>DEPARTMENTS: departamentos (DEPARTMENT_ID, DEPARTMENT_NAME,
+MANAGER_ID, LOCATION_ID)</li>
+<li>REGIONS: regiones geográficas (REGION_ID, REGION_NAME)</li>
+<li>JOBS: tipos de trabajo (JOB_ID, JOB_TITLE, MIN_SALARY,
+MAX_SALARY)</li>
+<li>COUNTRIES: países (COUNTRY_ID, COUNTRY_NAME, REGION_ID)</li>
+<li>LOCATIONS: ubicaciones (LOCATION_ID, STREET_ADDRESS, CITY,
+COUNTRY_ID)</li>
+</ul>
+<p>También se usa el usuario SYSTEM para prácticas que requieren
+privilegios de DBA.</p>
+<hr />
+<hr />
+<h1 id="seccion-2-dependencias-entre-objetos">SECCION 2: DEPENDENCIAS
+ENTRE OBJETOS</h1>
+<h2 id="qué-son-las-dependencias">2.1 ¿Qué son las dependencias?</h2>
+<p>En Oracle, cuando un objeto (vista, función, procedimiento, paquete,
+trigger…) hace referencia a otro objeto (tabla, vista, otro
+procedimiento…), se crea una DEPENDENCIA. Esto significa que el primer
+objeto DEPENDE del segundo para funcionar correctamente.</p>
+<p><strong>¿Para qué sirve esto en un entorno real?</strong> Imagina que
+tienes una vista que lee de una tabla. Si alguien modifica la estructura
+de esa tabla (añade una columna, cambia un tipo de dato), la vista
+podría dejar de funcionar. Oracle marca automáticamente esos objetos
+como INVALID. Entender las dependencias te permite:</p>
+<ul>
+<li>Saber qué objetos se verán afectados si modificas una tabla o un
+procedimiento.</li>
+<li>Diagnosticar por qué ciertos objetos están en estado INVALID.</li>
+<li>Recompilar de forma ordenada tras un cambio estructural.</li>
+</ul>
+<h2 id="tipos-de-dependencias">2.2 Tipos de dependencias</h2>
+<p><strong>Dependencia directa:</strong> El objeto A referencia
+DIRECTAMENTE al objeto B. Ejemplo: Una vista que hace SELECT sobre una
+tabla.</p>
+<p><strong>Dependencia indirecta:</strong> El objeto A referencia al
+objeto B, y B referencia al objeto C. Por tanto, A depende
+INDIRECTAMENTE de C. Ejemplo: Una función que consulta una vista, y esa
+vista lee de una tabla.</p>
+<h2 id="vistas-del-diccionario-de-datos-para-consultar-dependencias">2.3
+Vistas del diccionario de datos para consultar dependencias</h2>
+<pre class="sql"><code class="language-sql">-- USER_DEPENDENCIES: muestra las dependencias de los objetos del usuario actual
+DESC USER_DEPENDENCIES;
+
+-- Ver qué objetos dependen de la tabla PRUEBA
+SELECT * FROM USER_DEPENDENCIES WHERE REFERENCED_NAME = &#39;PRUEBA&#39;;
+
+-- Ver qué objetos dependen de la vista PRUEBA_V
+SELECT * FROM USER_DEPENDENCIES WHERE REFERENCED_NAME = &#39;PRUEBA_V&#39;;
+
+-- DBA_DEPENDENCIES: igual pero a nivel de toda la base de datos (requiere privilegios DBA)
+SELECT * FROM DBA_DEPENDENCIES WHERE REFERENCED_NAME = &#39;LOCALIDADES&#39;;</code></pre>
+<p><strong>Columnas importantes de USER_DEPENDENCIES:</strong> - NAME:
+nombre del objeto que depende - TYPE: tipo del objeto que depende (VIEW,
+PROCEDURE, FUNCTION…) - REFERENCED_NAME: nombre del objeto del que
+depende - REFERENCED_TYPE: tipo del objeto referenciado (TABLE, VIEW…) -
+REFERENCED_OWNER: propietario del objeto referenciado</p>
+<h2 id="objetos-inválidos">2.4 Objetos inválidos</h2>
+<p>Cuando se modifica la estructura de un objeto del que dependen otros,
+Oracle marca esos objetos dependientes como INVALID.</p>
+<pre class="sql"><code class="language-sql">-- Ver todos los objetos inválidos de mi esquema
+SELECT * FROM USER_OBJECTS WHERE STATUS = &#39;INVALID&#39;;
+
+-- Ver todos los objetos inválidos de toda la base de datos (como SYSTEM)
+SELECT OBJECT_TYPE, COUNT(*)
+FROM DBA_OBJECTS
+WHERE STATUS = &#39;INVALID&#39;
+GROUP BY OBJECT_TYPE;</code></pre>
+<h2 id="ejemplo-práctico-dependencia-directa">2.5 Ejemplo práctico:
+dependencia directa</h2>
+<pre class="sql"><code class="language-sql">-- PASO 1: Creamos una tabla basada en LOCATIONS
+CREATE TABLE LOCALIDADES AS SELECT * FROM LOCATIONS;
+
+-- PASO 2: Creamos una vista que lee de esa tabla
+CREATE VIEW JAPON AS SELECT * FROM LOCALIDADES WHERE COUNTRY_ID = &#39;JP&#39;;
+
+-- PASO 3: Comprobamos que la vista está VALID
+SELECT * FROM USER_OBJECTS WHERE OBJECT_NAME = &#39;JAPON&#39;;
+-- STATUS = VALID
+
+-- PASO 4: Modificamos la tabla original (cambiamos el tamaño de la columna CITY)
+ALTER TABLE LOCALIDADES MODIFY CITY VARCHAR2(100);
+
+-- PASO 5: La vista ahora está INVALID porque la tabla de la que depende ha cambiado
+SELECT * FROM USER_OBJECTS WHERE OBJECT_NAME = &#39;JAPON&#39;;
+-- STATUS = INVALID
+
+-- PASO 6: Para que vuelva a estar VALID tenemos dos opciones:
+-- Opción A: Ejecutarla (Oracle la recompila automáticamente)
+SELECT * FROM JAPON;
+
+-- Opción B: Recompilarla manualmente
+ALTER VIEW JAPON COMPILE;
+
+-- PASO 7: Comprobamos que vuelve a estar VALID
+SELECT * FROM USER_OBJECTS WHERE OBJECT_NAME = &#39;JAPON&#39;;
+-- STATUS = VALID</code></pre>
+<h2 id="ejemplo-práctico-dependencia-indirecta">2.6 Ejemplo práctico:
+dependencia indirecta</h2>
+<pre class="sql"><code class="language-sql">-- Creamos una función que usa la vista JAPON (que a su vez usa la tabla LOCALIDADES)
+CREATE OR REPLACE FUNCTION NUM_JAPON
+RETURN NUMBER
+IS
+    X NUMBER;                              -- Variable para almacenar el resultado
+BEGIN
+    SELECT COUNT(*) INTO X FROM JAPON;     -- Cuenta las filas de la vista JAPON
+    RETURN X;                              -- Devuelve el número
+END;
+/
+
+-- La función depende de la vista, y la vista depende de la tabla
+-- Cadena: NUM_JAPON -&gt; JAPON -&gt; LOCALIDADES
+
+-- Si modificamos la tabla...
+ALTER TABLE LOCALIDADES MODIFY CITY VARCHAR2(50);
+
+-- ...tanto la vista como la función quedan INVALID
+SELECT * FROM USER_OBJECTS WHERE OBJECT_NAME LIKE &#39;%JAPON%&#39;;
+
+-- Al compilar la función, Oracle también compila la vista automáticamente
+ALTER FUNCTION NUM_JAPON COMPILE;
+
+-- Ambos objetos vuelven a estar VALID
+SELECT * FROM USER_OBJECTS WHERE OBJECT_NAME LIKE &#39;%JAPON%&#39;;</code></pre>
+<h2 id="ver-jerarquía-completa-de-dependencias-con-deptree">2.7 Ver
+jerarquía completa de dependencias con DEPTREE</h2>
+<p>Oracle proporciona un procedimiento llamado DEPTREE_FILL que rellena
+una tabla llamada DEPTREE con toda la jerarquía de dependencias de un
+objeto.</p>
+<pre class="sql"><code class="language-sql">-- Rellenamos el árbol de dependencias para la tabla PRUEBA del usuario HR
+EXECUTE DEPTREE_FILL(&#39;TABLE&#39;, &#39;HR&#39;, &#39;PRUEBA&#39;);
+
+-- Consultamos el resultado
+SELECT * FROM DEPTREE;
+
+-- Vista formateada con indentación según el nivel de dependencia
+SELECT LPAD(SEQ#, NESTED_LEVEL * 1 + 1, &#39;*&#39;) || &#39;  &#39; || TYPE || &#39; &#39; || SCHEMA || &#39; &#39; || NAME
+FROM DEPTREE;</code></pre>
+<p><strong>Explicación:</strong> DEPTREE_FILL recibe tres argumentos: 1.
+El tipo del objeto raíz (‘TABLE’, ‘VIEW’, ‘PROCEDURE’…) 2. El esquema al
+que pertenece (‘HR’, ‘SYSTEM’…) 3. El nombre del objeto</p>
+<p>El resultado muestra en cascada todos los objetos que dependen del
+objeto indicado.</p>
+<h2 id="consulta-jerárquica-avanzada-con-start-with-connect-by">2.8
+Consulta jerárquica avanzada con START WITH / CONNECT BY</h2>
+<p>Si tienes acceso a DBA_DEPENDENCIES (usuario SYSTEM), puedes
+construir una consulta jerárquica que muestre toda la cadena de
+dependencias de un objeto:</p>
+<pre class="sql"><code class="language-sql">SELECT
+    LPAD(&#39; &#39;, 2 * (LEVEL - 1)) || TO_CHAR(LEVEL, &#39;999&#39;) AS &quot;NIVEL&quot;,
+    OWNER || &#39;.&#39; || NAME || &#39; (&#39; || TYPE || &#39;)&#39; AS &quot;OBJETO&quot;,
+    REFERENCED_OWNER || &#39;.&#39; || REFERENCED_NAME || &#39; (&#39; || REFERENCED_TYPE || &#39;)&#39; AS &quot;OBJETO REFERENCIADO&quot;
+FROM
+    DBA_DEPENDENCIES
+START WITH
+    OWNER = &#39;HR&#39;
+AND
+    NAME = &#39;NUM_JAPON&#39;
+CONNECT BY PRIOR
+    REFERENCED_OWNER = OWNER
+AND PRIOR
+    REFERENCED_NAME = NAME
+AND PRIOR
+    REFERENCED_TYPE = TYPE;</code></pre>
+<p>Esta consulta muestra que NUM_JAPON depende de la vista JAPON, que a
+su vez depende de la tabla LOCALIDADES, y además tiene dependencias de
+objetos de SYS (como el paquete STANDARD).</p>
+<h2 id="ejemplo-completo-de-procedimiento-con-dependencias">2.9 Ejemplo
+completo de procedimiento con dependencias</h2>
+<pre class="sql"><code class="language-sql">-- Creamos un procedimiento que depende de la vista PRUEBA_V
+CREATE OR REPLACE PROCEDURE PRUEBA_P
+IS
+    X NUMBER;                                   -- Variable para el conteo
+BEGIN
+    SELECT COUNT(*) INTO X FROM PRUEBA_V;       -- Depende de la vista PRUEBA_V
+END;
+/
+
+-- Consultamos qué objetos dependen de PRUEBA_V
+SELECT * FROM USER_DEPENDENCIES WHERE REFERENCED_NAME = &#39;PRUEBA_V&#39;;
+-- Aparecerá PRUEBA_P como objeto dependiente</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-3-cursores-variables-ref-cursors">SECCION 3: CURSORES
+VARIABLES (REF CURSORS)</h1>
+<h2 id="qué-es-un-cursor-variable-ref-cursor">3.1 ¿Qué es un cursor
+variable (REF CURSOR)?</h2>
+<p>Un cursor normal en PL/SQL (CURSOR C1 IS SELECT * FROM …) queda
+FIJADO a una consulta concreta en el momento de la declaración. No
+puedes cambiar la SELECT a la que apunta.</p>
+<p>Un REF CURSOR (cursor variable) es un PUNTERO a un cursor. La
+diferencia fundamental es que un REF CURSOR puede cambiar dinámicamente
+la consulta a la que apunta durante la ejecución del programa. Es decir,
+la misma variable puede apuntar primero a una SELECT de EMPLOYEES, luego
+cerrarse y apuntar a una SELECT de DEPARTMENTS.</p>
+<p><strong>¿Para qué sirve en un entorno real?</strong> - Cuando
+necesitas que un procedimiento o función devuelva un conjunto de
+resultados que no conoces en tiempo de compilación. - Cuando quieres
+reutilizar la misma variable cursor para diferentes consultas según una
+condición. - Para pasar resultados entre programas PL/SQL, o entre
+PL/SQL y aplicaciones cliente (Oracle Forms, Proc*C, Java…).</p>
+<h2 id="sintaxis-para-declarar-un-ref-cursor">3.2 Sintaxis para declarar
+un REF CURSOR</h2>
+<p>Hay dos tipos de REF CURSOR:</p>
+<p><strong>REF CURSOR débil (weak):</strong> NO tiene tipo de retorno
+fijo. Puede apuntar a cualquier SELECT.</p>
+<pre class="sql"><code class="language-sql">TYPE nombre_tipo IS REF CURSOR;</code></pre>
+<p><strong>REF CURSOR fuerte (strong):</strong> TIENE tipo de retorno
+fijo. Solo puede apuntar a SELECTs que devuelvan ese tipo concreto de
+fila.</p>
+<pre class="sql"><code class="language-sql">TYPE nombre_tipo IS REF CURSOR RETURN tabla%ROWTYPE;</code></pre>
+<h2 id="ejemplo-básico-ref-cursor-débil">3.3 Ejemplo básico: REF CURSOR
+débil</h2>
+<pre class="sql"><code class="language-sql">DECLARE
+    -- PASO 1: Declaramos el tipo REF CURSOR (débil, sin RETURN)
+    TYPE CURSOR_VARIABLE IS REF CURSOR;
+
+    -- PASO 2: Declaramos una variable de ese tipo
+    V1 CURSOR_VARIABLE;
+
+    -- PASO 3: Declaramos una variable para recibir las filas
+    EMPLEADOS EMPLOYEES%ROWTYPE;
+
+BEGIN
+    -- PASO 4: Abrimos el cursor asociándolo a una SELECT
+    OPEN V1 FOR SELECT * FROM EMPLOYEES;
+
+    -- PASO 5: Recuperamos la primera fila
+    FETCH V1 INTO EMPLEADOS;
+
+    -- PASO 6: Mostramos el resultado
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.FIRST_NAME || &#39; &#39; || EMPLEADOS.SALARY);
+
+    -- PASO 7: Cerramos el cursor
+    CLOSE V1;
+END;
+/</code></pre>
+<h2 id="reutilizar-un-ref-cursor-para-diferentes-consultas">3.4
+Reutilizar un REF CURSOR para diferentes consultas</h2>
+<p>Esta es la gran ventaja: la misma variable puede apuntar a diferentes
+tablas.</p>
+<pre class="sql"><code class="language-sql">DECLARE
+    -- Declaramos el tipo y la variable
+    TYPE CUR_REF1 IS REF CURSOR;
+    C1 CUR_REF1;
+
+    -- Variables para recibir datos de diferentes tablas
+    EMPLEADOS EMPLOYEES%ROWTYPE;
+    DEPARTAMENTOS DEPARTMENTS%ROWTYPE;
+
+BEGIN
+    -- Primero apuntamos a EMPLOYEES
+    OPEN C1 FOR SELECT * FROM EMPLOYEES;
+    FETCH C1 INTO EMPLEADOS;
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.SALARY);
+    -- NO hace falta CLOSE antes de reasignar. Oracle lo cierra automáticamente
+
+    -- Ahora reasignamos el mismo cursor a DEPARTMENTS
+    OPEN C1 FOR SELECT * FROM DEPARTMENTS;
+    FETCH C1 INTO DEPARTAMENTOS;
+    DBMS_OUTPUT.PUT_LINE(DEPARTAMENTOS.DEPARTMENT_NAME);
+
+    CLOSE C1;
+END;
+/</code></pre>
+<h2 id="recorrer-todas-las-filas-con-un-ref-cursor-y-while">3.5 Recorrer
+todas las filas con un REF CURSOR y WHILE</h2>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+
+DECLARE
+    TYPE CURSOR_VARIABLE IS REF CURSOR;
+    V1 CURSOR_VARIABLE;
+
+    EMPLEADOS EMPLOYEES%ROWTYPE;
+    DEPARTAMENTOS DEPARTMENTS%ROWTYPE;
+
+BEGIN
+    -- Primero mostramos un dato de EMPLOYEES
+    OPEN V1 FOR SELECT * FROM EMPLOYEES;
+    FETCH V1 INTO EMPLEADOS;
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.SALARY);
+
+    -- Ahora recorremos TODOS los departamentos con un bucle WHILE
+    OPEN V1 FOR SELECT * FROM DEPARTMENTS;
+    FETCH V1 INTO DEPARTAMENTOS;          -- Primer FETCH antes del bucle
+    WHILE V1%FOUND LOOP                   -- Mientras haya filas...
+        DBMS_OUTPUT.PUT_LINE(DEPARTAMENTOS.DEPARTMENT_NAME);
+        FETCH V1 INTO DEPARTAMENTOS;      -- Siguiente fila
+    END LOOP;
+    CLOSE V1;
+END;
+/</code></pre>
+<p><strong>Nota sobre %FOUND:</strong> El atributo %FOUND del cursor
+devuelve TRUE si el último FETCH recuperó una fila, y FALSE si no. Por
+eso hacemos un FETCH antes del WHILE: para tener un valor inicial de
+%FOUND.</p>
+<h2 id="ref-cursor-fuerte-strong-con-tipo-de-retorno">3.6 REF CURSOR
+fuerte (strong): con tipo de retorno</h2>
+<p>Un cursor fuerte solo acepta SELECTs que devuelvan filas compatibles
+con el tipo declarado.</p>
+<pre class="sql"><code class="language-sql">DECLARE
+    -- Cursor fuerte: solo acepta consultas que devuelvan DEPARTMENTS%ROWTYPE
+    TYPE CURSOR_VARIABLE IS REF CURSOR RETURN DEPARTMENTS%ROWTYPE;
+    V1 CURSOR_VARIABLE;
+
+    DEPARTAMENTOS DEPARTMENTS%ROWTYPE;
+
+BEGIN
+    -- Esto funciona porque devuelve columnas de DEPARTMENTS
+    OPEN V1 FOR SELECT * FROM DEPARTMENTS WHERE DEPARTMENT_ID &gt; 150;
+    FETCH V1 INTO DEPARTAMENTOS;
+    WHILE V1%FOUND LOOP
+        DBMS_OUTPUT.PUT_LINE(DEPARTAMENTOS.DEPARTMENT_NAME);
+        FETCH V1 INTO DEPARTAMENTOS;
+    END LOOP;
+    CLOSE V1;
+
+    -- Esto NO funcionaría:
+    -- OPEN V1 FOR SELECT * FROM EMPLOYEES;  -- Error: tipo incompatible
+END;
+/</code></pre>
+<h2 id="ref-cursor-dentro-de-un-paquete-uso-avanzado">3.7 REF CURSOR
+dentro de un paquete (uso avanzado)</h2>
+<p>En un entorno real, es muy habitual declarar el tipo REF CURSOR
+dentro de un paquete para que sea accesible desde fuera. Así otros
+programas pueden usar ese tipo de cursor.</p>
+<pre class="sql"><code class="language-sql">-- CABECERA DEL PAQUETE: declaramos el tipo y la función
+CREATE OR REPLACE PACKAGE PAQ1
+AS
+    -- Declaramos el tipo REF CURSOR dentro del paquete (accesible desde fuera)
+    TYPE C_VARIABLE IS REF CURSOR;
+
+    -- Función que recibe un cursor y un número, y devuelve un dato
+    FUNCTION DEVOLVER_DATOS(C1 IN OUT C_VARIABLE, X NUMBER) RETURN VARCHAR2;
+END;
+/
+
+-- CUERPO DEL PAQUETE: implementamos la función
+CREATE OR REPLACE PACKAGE BODY PAQ1 AS
+    FUNCTION DEVOLVER_DATOS(C1 IN OUT C_VARIABLE, X NUMBER) RETURN VARCHAR2
+    IS
+        DEPARTAMENTOS DEPARTMENTS%ROWTYPE;
+        EMPLEADOS EMPLOYEES%ROWTYPE;
+    BEGIN
+        IF X = 1 THEN
+            -- Si X=1, abrimos el cursor para EMPLOYEES
+            OPEN C1 FOR SELECT * FROM EMPLOYEES;
+            FETCH C1 INTO EMPLEADOS;
+            RETURN EMPLEADOS.FIRST_NAME;
+        ELSE
+            -- Si no, abrimos para DEPARTMENTS
+            OPEN C1 FOR SELECT * FROM DEPARTMENTS;
+            FETCH C1 INTO DEPARTAMENTOS;
+            RETURN DEPARTAMENTOS.DEPARTMENT_NAME;
+        END IF;
+    END;
+END;
+/
+
+-- BLOQUE ANONIMO PARA PROBARLO
+SET SERVEROUTPUT ON;
+DECLARE
+    -- Usamos el tipo definido en el paquete PAQ1
+    DATOS PAQ1.C_VARIABLE;
+BEGIN
+    -- Llamamos a la función pasándole 1 (para obtener un empleado)
+    DBMS_OUTPUT.PUT_LINE(PAQ1.DEVOLVER_DATOS(DATOS, 1));
+END;
+/</code></pre>
+<h2 id="asignar-un-ref-cursor-a-otro-ambos-apuntan-al-mismo-cursor">3.8
+Asignar un REF CURSOR a otro (ambos apuntan al mismo cursor)</h2>
+<p>Cuando asignas una variable cursor a otra, ambas apuntan al MISMO
+cursor subyacente. Es como tener dos punteros al mismo sitio.</p>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON;
+
+DECLARE
+    TYPE CURSOR_VARIABLE IS REF CURSOR RETURN EMPLOYEES%ROWTYPE;
+    V1 CURSOR_VARIABLE;     -- Primera variable
+    V2 CURSOR_VARIABLE;     -- Segunda variable
+
+    EMPLEADOS EMPLOYEES%ROWTYPE;
+
+BEGIN
+    -- Abrimos el cursor con V1
+    OPEN V1 FOR SELECT * FROM EMPLOYEES ORDER BY FIRST_NAME;
+
+    -- Primer FETCH con V1 → recupera fila 1
+    FETCH V1 INTO EMPLEADOS;
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.FIRST_NAME || &#39; &#39; || EMPLEADOS.SALARY);
+
+    -- Asignamos V1 a V2 → ahora V2 apunta al MISMO cursor
+    V2 := V1;
+
+    -- FETCH con V2 → recupera fila 2 (sigue desde donde estaba)
+    FETCH V2 INTO EMPLEADOS;
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.FIRST_NAME || &#39; &#39; || EMPLEADOS.SALARY);
+
+    -- FETCH con V1 → recupera fila 3 (porque V1 y V2 comparten posición)
+    FETCH V1 INTO EMPLEADOS;
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.FIRST_NAME || &#39; &#39; || EMPLEADOS.SALARY);
+
+    -- FETCH con V2 → recupera fila 4
+    FETCH V2 INTO EMPLEADOS;
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.FIRST_NAME || &#39; &#39; || EMPLEADOS.SALARY);
+
+    CLOSE V1;   -- Cerrar con cualquiera de las dos cierra el cursor
+END;
+/</code></pre>
+<h2 id="sys_refcursor-el-tipo-predefinido-por-oracle">3.9 SYS_REFCURSOR:
+el tipo predefinido por Oracle</h2>
+<p>Oracle proporciona un tipo REF CURSOR débil ya declarado llamado
+SYS_REFCURSOR. Te ahorra tener que declarar tu propio TYPE.</p>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+
+DECLARE
+    -- No necesitamos declarar un TYPE, usamos SYS_REFCURSOR directamente
+    V1 SYS_REFCURSOR;
+
+    DEPARTAMENTOS DEPARTMENTS%ROWTYPE;
+
+BEGIN
+    OPEN V1 FOR SELECT * FROM DEPARTMENTS;
+    FETCH V1 INTO DEPARTAMENTOS;
+    WHILE V1%FOUND LOOP
+        DBMS_OUTPUT.PUT_LINE(DEPARTAMENTOS.DEPARTMENT_NAME);
+        FETCH V1 INTO DEPARTAMENTOS;
+    END LOOP;
+    CLOSE V1;
+END;
+/</code></pre>
+<h2 id="función-que-devuelve-un-sys_refcursor">3.10 Función que devuelve
+un SYS_REFCURSOR</h2>
+<p>Patrón muy usado en aplicaciones reales: una función devuelve un
+cursor abierto para que el programa que la llama lo recorra.</p>
+<pre class="sql"><code class="language-sql">-- La función recibe un salario mínimo y devuelve un cursor con los empleados
+CREATE OR REPLACE FUNCTION DEVOLVER_EMPLEADOS(SALARIO NUMBER)
+RETURN SYS_REFCURSOR
+IS
+    TYPE EMPLEADOS IS REF CURSOR RETURN EMPLOYEES%ROWTYPE;
+    EMPLE EMPLEADOS;
+BEGIN
+    OPEN EMPLE FOR SELECT * FROM EMPLOYEES WHERE SALARY &gt; SALARIO;
+    RETURN EMPLE;       -- Devolvemos el cursor ABIERTO
+END;
+/
+
+-- Bloque anónimo para probar la función
+DECLARE
+    EMPLEADOS SYS_REFCURSOR;
+    SALARIO NUMBER;
+    EMPLEADO EMPLOYEES%ROWTYPE;
+BEGIN
+    SALARIO := 5000;
+    EMPLEADOS := DEVOLVER_EMPLEADOS(SALARIO);    -- La función nos da el cursor abierto
+    LOOP
+        FETCH EMPLEADOS INTO EMPLEADO;
+        EXIT WHEN EMPLEADOS%NOTFOUND;            -- Salimos cuando no hay más filas
+        DBMS_OUTPUT.PUT_LINE(EMPLEADO.FIRST_NAME || &#39; &#39; || EMPLEADO.SALARY);
+    END LOOP;
+END;
+/</code></pre>
+<h2 id="ref-cursor-dentro-de-un-paquete-con-función-de-cálculo">3.11 REF
+CURSOR dentro de un paquete con función de cálculo</h2>
+<p>Ejemplo avanzado: un paquete que declara un tipo REF CURSOR y una
+función que recibe ese cursor como parámetro para calcular la media de
+salarios.</p>
+<pre class="sql"><code class="language-sql">-- CABECERA
+CREATE OR REPLACE PACKAGE PAQ_CURSOR
+IS
+    TYPE EMPLE IS REF CURSOR RETURN EMPLOYEES%ROWTYPE;
+    FUNCTION MEDIA_SALARIOS(EMPLEADOS EMPLE) RETURN NUMBER;
+END;
+/
+
+-- CUERPO
+CREATE OR REPLACE PACKAGE BODY PAQ_CURSOR
+IS
+    FUNCTION MEDIA_SALARIOS(EMPLEADOS EMPLE) RETURN NUMBER
+    IS
+        EMPLEADO EMPLOYEES%ROWTYPE;
+        TOTAL NUMBER := 0;
+        CONTADOR NUMBER := 0;
+    BEGIN
+        LOOP
+            FETCH EMPLEADOS INTO EMPLEADO;
+            EXIT WHEN EMPLEADOS%NOTFOUND;
+            TOTAL := TOTAL + EMPLEADO.SALARY;
+            CONTADOR := CONTADOR + 1;
+        END LOOP;
+        RETURN TOTAL / CONTADOR;
+    END;
+END;
+/
+
+-- Para probarlo: abrimos un cursor y se lo pasamos a la función
+DECLARE
+    C1 PAQ_CURSOR.EMPLE;               -- Usamos el tipo del paquete
+    MEDIA NUMBER;
+BEGIN
+    OPEN C1 FOR SELECT * FROM EMPLOYEES WHERE DEPARTMENT_ID = 100;
+    MEDIA := PAQ_CURSOR.MEDIA_SALARIOS(C1);
+    DBMS_OUTPUT.PUT_LINE(&#39;Media de salarios: &#39; || MEDIA);
+    CLOSE C1;
+END;
+/</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-4-colecciones">SECCION 4: COLECCIONES</h1>
+<p>Oracle PL/SQL tiene tres tipos de colecciones (estructuras de datos
+que almacenan múltiples valores). Cada una tiene características
+distintas:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>INDEX BY TABLE</th>
+<th>VARRAY</th>
+<th>NESTED TABLE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Límite de tamaño</td>
+<td>Sin límite</td>
+<td>Límite fijo definido</td>
+<td>Sin límite</td>
+</tr>
+<tr class="even">
+<td>Índice</td>
+<td>PLS_INTEGER o VARCHAR2</td>
+<td>Numérico secuencial (1..N)</td>
+<td>Numérico secuencial (1..N)</td>
+</tr>
+<tr class="odd">
+<td>Dispersa (sparse)</td>
+<td>SÍ (puede tener huecos)</td>
+<td>NO</td>
+<td>SÍ (tras DELETE)</td>
+</tr>
+<tr class="even">
+<td>Se puede borrar elementos</td>
+<td>SÍ</td>
+<td>NO</td>
+<td>SÍ</td>
+</tr>
+<tr class="odd">
+<td>Se puede usar como columna de tabla</td>
+<td>NO</td>
+<td>SÍ</td>
+<td>SÍ</td>
+</tr>
+<tr class="even">
+<td>Necesita constructor</td>
+<td>NO</td>
+<td>SÍ</td>
+<td>SÍ</td>
+</tr>
+<tr class="odd">
+<td>Se puede EXTEND</td>
+<td>NO</td>
+<td>SÍ</td>
+<td>SÍ</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="parte-a-index-by-tables-tablas-asociativas">PARTE A: INDEX BY
+TABLES (Tablas Asociativas)</h2>
+<h3 id="a.1-qué-es-una-index-by-table">4A.1 ¿Qué es una INDEX BY
+TABLE?</h3>
+<p>Es una colección PL/SQL (solo existe en memoria, NO se puede
+almacenar en una tabla de la base de datos) que funciona como un array
+asociativo: cada elemento tiene una clave (índice) y un valor.</p>
+<p><strong>Características principales:</strong> - La clave puede ser
+PLS_INTEGER (número entero) o VARCHAR2 (cadena de texto). - No tiene
+límite de tamaño predefinido. - Es SPARSE (dispersa): los índices no
+tienen que ser consecutivos. Puedes tener el índice 1, luego el 50,
+luego el -10. - No necesita constructor para inicializarse.</p>
+<p><strong>¿Para qué sirve en un entorno real?</strong> Para almacenar
+temporalmente conjuntos de datos en memoria durante la ejecución de un
+programa PL/SQL. Es mucho más rápido que acceder a una tabla de disco
+repetidamente.</p>
+<h3 id="a.2-sintaxis-de-declaración">4A.2 Sintaxis de declaración</h3>
+<pre class="sql"><code class="language-sql">-- Con clave numérica
+TYPE nombre_tipo IS TABLE OF tipo_dato INDEX BY PLS_INTEGER;
+
+-- Con clave de texto
+TYPE nombre_tipo IS TABLE OF tipo_dato INDEX BY VARCHAR2(longitud);
+
+-- Con una fila completa de una tabla
+TYPE nombre_tipo IS TABLE OF tabla%ROWTYPE INDEX BY PLS_INTEGER;</code></pre>
+<h3 id="a.3-ejemplo-básico-asignación-directa-de-valores">4A.3 Ejemplo
+básico: asignación directa de valores</h3>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    -- Tipo 1: tabla de nombres de departamento indexada por número
+    TYPE DEPARTAMENTOS IS TABLE OF DEPARTMENTS.DEPARTMENT_NAME%TYPE
+        INDEX BY PLS_INTEGER;
+    DEPTS DEPARTAMENTOS;
+
+    -- Tipo 2: tabla de filas completas de EMPLOYEES indexada por número
+    TYPE EMPLEADOS IS TABLE OF EMPLOYEES%ROWTYPE INDEX BY PLS_INTEGER;
+    EMPLES EMPLEADOS;
+
+    -- Tipo 3: tabla de nombres indexada por cadena de texto
+    TYPE NOMBRE IS TABLE OF EMPLOYEES.FIRST_NAME%TYPE INDEX BY VARCHAR2(2);
+    NOMBRES NOMBRE;
+
+BEGIN
+    -- Asignamos valores con claves numéricas (no necesitan ser consecutivas)
+    DEPTS(1) := &#39;HOLA&#39;;
+    DEPTS(2) := &#39;ADIOS&#39;;
+    DEPTS(50) := &#39;OTRO VALOR&#39;;         -- Clave 50, sin necesidad de llenar del 3 al 49
+    DEPTS(-10) := &#39;SIGUIENTE VALOR&#39;;   -- Las claves pueden ser negativas
+
+    -- Asignamos con clave de texto
+    NOMBRES(&#39;AA&#39;) := &#39;PEDRO&#39;;
+
+    -- Asignamos campos individuales de una fila completa
+    EMPLES(10).FIRST_NAME := &#39;SERGIO&#39;;
+
+    -- Leemos los valores
+    DBMS_OUTPUT.PUT_LINE(DEPTS(2));               -- ADIOS
+    DBMS_OUTPUT.PUT_LINE(DEPTS(-10));             -- SIGUIENTE VALOR
+    DBMS_OUTPUT.PUT_LINE(NOMBRES(&#39;AA&#39;));           -- PEDRO
+    DBMS_OUTPUT.PUT_LINE(EMPLES(10).FIRST_NAME);  -- SERGIO
+    DBMS_OUTPUT.PUT_LINE(EMPLES(10).LAST_NAME);   -- NULL (no lo hemos asignado)
+END;
+/</code></pre>
+<h3 id="a.4-cargar-datos-desde-un-cursor-a-una-index-by-table">4A.4
+Cargar datos desde un cursor a una INDEX BY TABLE</h3>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    TYPE DEPARTAMENTOS IS TABLE OF DEPARTMENTS.DEPARTMENT_NAME%TYPE
+        INDEX BY PLS_INTEGER;
+    DEPTS DEPARTAMENTOS;
+
+    CURSOR CUR_DEPT IS SELECT * FROM DEPARTMENTS;  -- Cursor para leer departamentos
+    X PLS_INTEGER := 1;                             -- Contador para el índice
+
+BEGIN
+    -- Recorremos el cursor y cargamos cada nombre en la tabla
+    FOR DEP1 IN CUR_DEPT LOOP
+        DEPTS(X) := DEP1.DEPARTMENT_NAME;
+        X := X + 1;
+    END LOOP;
+
+    -- Recorremos la tabla para mostrar los datos
+    FOR I IN 1..X-1 LOOP
+        DBMS_OUTPUT.PUT_LINE(DEPTS(I));
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="a.5-cargar-filas-completas-rowtype-desde-un-cursor">4A.5 Cargar
+filas completas (%ROWTYPE) desde un cursor</h3>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    TYPE EMPLEADOS IS TABLE OF EMPLOYEES%ROWTYPE INDEX BY PLS_INTEGER;
+    EMPLES EMPLEADOS;
+
+    CURSOR CUR_EMP IS SELECT * FROM EMPLOYEES WHERE SALARY &gt; 5000;
+    Z PLS_INTEGER := 1;
+
+BEGIN
+    -- Cargamos filas completas de empleados
+    FOR EMP1 IN CUR_EMP LOOP
+        EMPLES(Z) := EMP1;      -- Asignamos toda la fila directamente
+        Z := Z + 1;
+    END LOOP;
+
+    -- Mostramos nombre y salario de cada uno
+    FOR I IN 1..Z-1 LOOP
+        DBMS_OUTPUT.PUT_LINE(EMPLES(I).FIRST_NAME || &#39; &#39; || EMPLES(I).SALARY);
+    END LOOP;
+END;
+/</code></pre>
+<h3
+id="a.6-bulk-collect-cargar-datos-masivamente-mucho-más-eficiente">4A.6
+BULK COLLECT: cargar datos masivamente (mucho más eficiente)</h3>
+<p>BULK COLLECT carga todos los resultados de una SELECT directamente en
+la colección de una sola vez, sin necesidad de un bucle. Es MUCHO más
+rápido que cargar fila a fila con un cursor.</p>
+<pre class="sql"><code class="language-sql">DECLARE
+    TYPE EMPLEADOS IS TABLE OF EMPLOYEES%ROWTYPE INDEX BY PLS_INTEGER;
+    EMPLES EMPLEADOS;
+
+BEGIN
+    -- Una sola instrucción carga todos los datos en la tabla
+    SELECT *
+    BULK COLLECT INTO EMPLES
+    FROM EMPLOYEES WHERE SALARY &gt; 5000;
+
+    -- Usamos .COUNT() para saber cuántos elementos hay
+    FOR I IN 1..EMPLES.COUNT() LOOP
+        DBMS_OUTPUT.PUT_LINE(EMPLES(I).FIRST_NAME);
+    END LOOP;
+END;
+/</code></pre>
+<h3
+id="a.7-bulk-collect-con-record-personalizado-y-funciones-de-colección">4A.7
+BULK COLLECT con RECORD personalizado y funciones de colección</h3>
+<pre class="sql"><code class="language-sql">DECLARE
+    -- Definimos un RECORD personalizado con los campos que necesitamos
+    TYPE SUMA_SALARIOS IS RECORD
+    (
+        NOMBRE DEPARTMENTS.DEPARTMENT_NAME%TYPE,
+        SUMA_SALARIOS NUMBER
+    );
+
+    -- Creamos la tabla de ese tipo de registro
+    TYPE SUMA_SAL IS TABLE OF SUMA_SALARIOS INDEX BY PLS_INTEGER;
+    SALARIOS SUMA_SAL;
+
+BEGIN
+    -- Cargamos con una consulta de agrupación
+    SELECT DEPARTMENT_NAME, SUM(SALARY)
+    BULK COLLECT INTO SALARIOS
+    FROM EMPLOYEES JOIN DEPARTMENTS USING (DEPARTMENT_ID)
+    GROUP BY DEPARTMENT_NAME;
+
+    -- Mostramos los resultados
+    FOR I IN 1..SALARIOS.COUNT() LOOP
+        DBMS_OUTPUT.PUT_LINE(SALARIOS(I).NOMBRE || &#39; &#39; || SALARIOS(I).SUMA_SALARIOS);
+    END LOOP;
+
+    -- METODOS DE COLECCION (funcionan igual en las tres colecciones):
+    DBMS_OUTPUT.PUT_LINE(&#39;NUMERO ELEMENTOS: &#39; || SALARIOS.COUNT());    -- Total de elementos
+    DBMS_OUTPUT.PUT_LINE(&#39;PRIMER REGISTRO: &#39; || SALARIOS.FIRST());     -- Índice del primer elemento
+    DBMS_OUTPUT.PUT_LINE(&#39;ULTIMO REGISTRO: &#39; || SALARIOS.LAST());      -- Índice del último elemento
+
+    -- EXISTS: comprueba si existe un elemento en un índice dado
+    IF SALARIOS.EXISTS(20) THEN
+        DBMS_OUTPUT.PUT_LINE(&#39;EXISTE&#39;);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(&#39;NO EXISTE&#39;);
+    END IF;
+
+    -- DELETE: elimina un elemento por su índice
+    SALARIOS.DELETE(1);
+    DBMS_OUTPUT.PUT_LINE(&#39;PRIMER REGISTRO: &#39; || SALARIOS.FIRST());  -- Ya no es 1
+
+    -- PRIOR y NEXT: devuelven el índice anterior y siguiente a uno dado
+    DBMS_OUTPUT.PUT_LINE(SALARIOS.PRIOR(3));    -- Índice anterior al 3
+    DBMS_OUTPUT.PUT_LINE(SALARIOS.NEXT(3));     -- Índice siguiente al 3
+
+    -- Si borramos el 4, NEXT(3) salta al 5
+    SALARIOS.DELETE(4);
+    DBMS_OUTPUT.PUT_LINE(SALARIOS.PRIOR(3));    -- Sigue siendo el mismo
+    DBMS_OUTPUT.PUT_LINE(SALARIOS.NEXT(3));     -- Ahora salta al 5
+END;
+/</code></pre>
+<h3 id="a.8-resumen-de-métodos-de-colección">4A.8 Resumen de métodos de
+colección</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COUNT()</td>
+<td>Número total de elementos</td>
+</tr>
+<tr class="even">
+<td>FIRST()</td>
+<td>Índice del primer elemento</td>
+</tr>
+<tr class="odd">
+<td>LAST()</td>
+<td>Índice del último elemento</td>
+</tr>
+<tr class="even">
+<td>EXISTS(n)</td>
+<td>TRUE si existe el elemento en el índice n</td>
+</tr>
+<tr class="odd">
+<td>DELETE(n)</td>
+<td>Elimina el elemento del índice n</td>
+</tr>
+<tr class="even">
+<td>DELETE</td>
+<td>Elimina TODOS los elementos</td>
+</tr>
+<tr class="odd">
+<td>PRIOR(n)</td>
+<td>Índice del elemento anterior a n</td>
+</tr>
+<tr class="even">
+<td>NEXT(n)</td>
+<td>Índice del elemento siguiente a n</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="parte-b-varrays-variable-size-arrays">PARTE B: VARRAYS
+(Variable-Size Arrays)</h2>
+<h3 id="b.1-qué-es-un-varray">4B.1 ¿Qué es un VARRAY?</h3>
+<p>Es una colección con un número MAXIMO fijo de elementos, definido en
+la declaración. A diferencia de las INDEX BY TABLES:</p>
+<ul>
+<li>Tiene un límite máximo definido (por ejemplo, VARRAY(50) puede tener
+hasta 50 elementos).</li>
+<li>Los índices son numéricos y SIEMPRE consecutivos, empezando en
+1.</li>
+<li>NO se pueden borrar elementos individuales.</li>
+<li>SE PUEDEN usar como columnas de tablas de base de datos.</li>
+<li>Necesitan un CONSTRUCTOR para inicializarse.</li>
+<li>Se pueden EXTENDER para añadir más elementos (hasta el máximo).</li>
+</ul>
+<p><strong>Representación visual:</strong></p>
+<pre><code class="language-sql">Posición:  [1]   [2]   [3]   ...   [N]
+Valor:     AAA   BBB   CCC   ...   ZZZ</code></pre>
+<h3 id="b.2-sintaxis-de-declaración">4B.2 Sintaxis de declaración</h3>
+<pre class="sql"><code class="language-sql">TYPE nombre IS VARRAY(num_maximo) OF tipo_dato;</code></pre>
+<h3 id="b.3-ejemplo-básico-con-constructor">4B.3 Ejemplo básico con
+constructor</h3>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    -- Declaramos un VARRAY de hasta 50 elementos de texto
+    TYPE V1 IS VARRAY(50) OF VARCHAR2(100);
+
+    -- Inicializamos con el constructor y valores iniciales
+    VAR1 V1 := V1(&#39;ADIOS&#39;, &#39;HOLA&#39;, &#39;TERCERO&#39;, &#39;XXX&#39;, &#39;ZZZZ&#39;);
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(VAR1(1));     -- ADIOS (primer elemento)
+
+    VAR1(1) := &#39;HOLA&#39;;                -- Modificamos el primer elemento
+    DBMS_OUTPUT.PUT_LINE(VAR1(1));     -- HOLA
+
+    DBMS_OUTPUT.PUT_LINE(VAR1(5));     -- ZZZZ (quinto elemento)
+END;
+/</code></pre>
+<h3 id="b.4-métodos-de-varray-count-limit-extend">4B.4 Métodos de
+VARRAY: COUNT, LIMIT, EXTEND</h3>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    TYPE V1 IS VARRAY(50) OF VARCHAR2(100);
+    VAR1 V1 := V1(&#39;ADIOS&#39;, &#39;HOLA&#39;, &#39;TERCERO&#39;, &#39;XXX&#39;, &#39;ZZZZ&#39;);
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(VAR1.COUNT());    -- 5 (elementos actuales)
+    DBMS_OUTPUT.PUT_LINE(VAR1.LIMIT());    -- 50 (máximo permitido)
+
+    VAR1.EXTEND();                          -- Extiende 1 posición (ahora tiene 6)
+    DBMS_OUTPUT.PUT_LINE(VAR1.COUNT());    -- 6
+
+    VAR1.EXTEND(5);                         -- Extiende 5 posiciones más (ahora tiene 11)
+    DBMS_OUTPUT.PUT_LINE(VAR1.COUNT());    -- 11
+
+    -- VAR1.EXTEND(50); -- Esto daría error si supera el límite de 50
+END;
+/</code></pre>
+<h3 id="b.5-varray-con-bulk-collect">4B.5 VARRAY con BULK COLLECT</h3>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    TYPE EMPLEADO IS VARRAY(10) OF EMPLOYEES%ROWTYPE;
+    EMPLEADOS EMPLEADO := EMPLEADO();    -- Constructor vacío
+
+BEGIN
+    -- BULK COLLECT carga directamente en el VARRAY
+    SELECT * BULK COLLECT INTO EMPLEADOS
+    FROM EMPLOYEES FETCH FIRST 10 ROWS ONLY;
+
+    -- Recorremos con FIRST y LAST
+    FOR I IN EMPLEADOS.FIRST()..EMPLEADOS.LAST() LOOP
+        DBMS_OUTPUT.PUT_LINE(EMPLEADOS(I).FIRST_NAME || &#39; &#39; || EMPLEADOS(I).SALARY);
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="b.6-varray-cargado-con-cursor-y-extend">4B.6 VARRAY cargado con
+cursor y EXTEND</h3>
+<p>Si no usamos BULK COLLECT, hay que ir extendiendo el VARRAY
+manualmente:</p>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    TYPE EMPLEADO IS VARRAY(10) OF EMPLOYEES%ROWTYPE;
+    CURSOR C1 IS SELECT * FROM EMPLOYEES FETCH FIRST 10 ROWS ONLY;
+    CONTADOR NUMBER := 1;
+    EMPLEADOS EMPLEADO := EMPLEADO();    -- Empieza vacío
+
+BEGIN
+    FOR X IN C1 LOOP
+        EMPLEADOS.EXTEND(1);             -- Creamos espacio para 1 elemento más
+        EMPLEADOS(CONTADOR) := X;        -- Asignamos la fila
+        CONTADOR := CONTADOR + 1;
+    END LOOP;
+
+    FOR I IN EMPLEADOS.FIRST..EMPLEADOS.LAST LOOP
+        DBMS_OUTPUT.PUT_LINE(EMPLEADOS(I).FIRST_NAME || &#39; &#39; || EMPLEADOS(I).SALARY);
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="b.7-varray-con-métodos-first-last-next-exists">4B.7 VARRAY con
+métodos FIRST, LAST, NEXT, EXISTS</h3>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    TYPE EMPLEADO IS VARRAY(10) OF EMPLOYEES%ROWTYPE;
+    EMPLEADOS EMPLEADO := EMPLEADO();
+
+BEGIN
+    SELECT * BULK COLLECT INTO EMPLEADOS
+    FROM EMPLOYEES FETCH FIRST 10 ROWS ONLY;
+
+    FOR I IN EMPLEADOS.FIRST()..EMPLEADOS.LAST() LOOP
+        DBMS_OUTPUT.PUT_LINE(EMPLEADOS(I).FIRST_NAME || &#39; &#39; || EMPLEADOS(I).SALARY);
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.LAST());       -- 10
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.FIRST());      -- 1
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.NEXT(1));      -- 2
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.NEXT(10));     -- NULL (no hay siguiente al último)
+
+    IF EMPLEADOS.EXISTS(20) THEN
+        DBMS_OUTPUT.PUT_LINE(&#39;EXISTE&#39;);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(&#39;NO EXISTE&#39;);         -- No existe el índice 20
+    END IF;
+
+    -- IMPORTANTE: En VARRAYS NO se puede hacer DELETE de elementos individuales
+    -- EMPLEADOS.DELETE(2);  -- Esto daría error
+END;
+/</code></pre>
+<h3 id="b.8-varray-a-nivel-de-base-de-datos-create-type">4B.8 VARRAY a
+nivel de base de datos (CREATE TYPE)</h3>
+<p>Un VARRAY se puede crear como un tipo a nivel de base de datos para
+poder usarlo como columna de una tabla.</p>
+<pre class="sql"><code class="language-sql">-- Creamos el tipo a nivel de BD
+CREATE OR REPLACE TYPE DATO IS VARRAY(80) OF VARCHAR2(100);
+/
+
+-- Lo podemos consultar
+DESC DATO;
+SELECT * FROM USER_TYPES;
+
+-- Lo usamos en un bloque PL/SQL
+SET SERVEROUTPUT ON
+DECLARE
+    DATOS DATO;
+BEGIN
+    DATOS := DATO(&#39;UNO&#39;, &#39;DOS&#39;);
+    DBMS_OUTPUT.PUT_LINE(DATOS(1));    -- UNO
+END;
+/</code></pre>
+<h3 id="b.9-varray-como-columna-de-una-tabla">4B.9 VARRAY como columna
+de una tabla</h3>
+<pre class="sql"><code class="language-sql">-- Creamos una tabla que tiene una columna de tipo VARRAY
+CREATE TABLE PRUEBA (C1 NUMBER, C2 DATO, C3 VARCHAR2(60));
+
+DESC PRUEBA;
+
+-- Consultamos los tipos y varrays del usuario
+SELECT * FROM USER_TYPES;
+SELECT * FROM USER_VARRAYS;
+
+-- Insertamos datos usando el constructor del tipo
+INSERT INTO PRUEBA VALUES(100, DATO(&#39;UNO&#39;, &#39;DOS&#39;), &#39;EJEMPLO&#39;);
+INSERT INTO PRUEBA VALUES(100, DATO(&#39;AA&#39;, &#39;BB&#39;, &#39;CCC&#39;, &#39;DDD&#39;), &#39;EJEMPLO&#39;);
+INSERT INTO PRUEBA VALUES(200, DATO(&#39;AA1&#39;, &#39;BB1&#39;, &#39;CCC1&#39;, &#39;DDD1&#39;), &#39;OTRO EJEMPLO&#39;);
+
+-- Consultar los datos de la columna VARRAY
+SELECT C2 FROM PRUEBA;
+
+-- Para acceder a los elementos individuales usamos TABLE()
+SELECT C1, T2.*, C3
+FROM PRUEBA, TABLE(PRUEBA.C2) T2
+WHERE C1 = 200;</code></pre>
+<hr />
+<h2 id="parte-c-nested-tables-tablas-anidadas">PARTE C: NESTED TABLES
+(Tablas Anidadas)</h2>
+<h3 id="c.1-qué-es-una-nested-table">4C.1 ¿Qué es una NESTED TABLE?</h3>
+<p>Es una colección que combina características de las anteriores:</p>
+<ul>
+<li>NO tiene límite definido de tamaño (como INDEX BY TABLE).</li>
+<li>Los índices son numéricos, empiezan en 1 (como VARRAY).</li>
+<li>SÍ se pueden borrar elementos individuales, lo que deja HUECOS
+(sparse).</li>
+<li>SÍ se pueden usar como columnas de tablas de base de datos.</li>
+<li>Necesitan CONSTRUCTOR para inicializarse.</li>
+<li>Cuando se almacenan en una tabla, Oracle crea una TABLA AUXILIAR
+oculta para guardar los datos de la nested table.</li>
+</ul>
+<h3 id="c.2-sintaxis">4C.2 Sintaxis</h3>
+<pre class="sql"><code class="language-sql">-- En PL/SQL
+TYPE nombre IS TABLE OF tipo_dato;
+
+-- A nivel de base de datos
+CREATE OR REPLACE TYPE nombre IS TABLE OF tipo_dato;</code></pre>
+<h3 id="c.3-ejemplo-básico-con-bulk-collect">4C.3 Ejemplo básico con
+BULK COLLECT</h3>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    TYPE EMPLEADO IS TABLE OF EMPLOYEES%ROWTYPE;   -- Sin INDEX BY = NESTED TABLE
+    EMPLEADOS EMPLEADO := EMPLEADO();              -- Constructor vacío
+
+BEGIN
+    SELECT * BULK COLLECT INTO EMPLEADOS
+    FROM EMPLOYEES FETCH FIRST 10 ROWS ONLY;
+
+    FOR I IN EMPLEADOS.FIRST()..EMPLEADOS.LAST() LOOP
+        DBMS_OUTPUT.PUT_LINE(EMPLEADOS(I).FIRST_NAME || &#39; &#39; || EMPLEADOS(I).SALARY);
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="c.4-nested-table-con-delete-y-huecos-sparse">4C.4 NESTED TABLE
+con DELETE y huecos (sparse)</h3>
+<p>La diferencia clave con VARRAY: podemos borrar elementos, pero esto
+crea huecos.</p>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+    TYPE EMPLEADO IS TABLE OF EMPLOYEES%ROWTYPE;
+    EMPLEADOS EMPLEADO := EMPLEADO();
+
+BEGIN
+    SELECT * BULK COLLECT INTO EMPLEADOS
+    FROM EMPLOYEES FETCH FIRST 10 ROWS ONLY;
+
+    -- Mostramos información de la colección
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.LAST());       -- 10
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.FIRST());      -- 1
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS.NEXT(1));      -- 2
+
+    IF EMPLEADOS.EXISTS(20) THEN
+        DBMS_OUTPUT.PUT_LINE(&#39;EXISTE&#39;);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(&#39;NO EXISTE&#39;);
+    END IF;
+
+    -- BORRAMOS el elemento 2 (esto crea un hueco)
+    EMPLEADOS.DELETE(2);
+
+    -- Ahora al recorrer, hay que comprobar si cada posición existe
+    FOR I IN EMPLEADOS.FIRST()..EMPLEADOS.LAST() LOOP
+        IF EMPLEADOS.EXISTS(I) THEN     -- Comprobamos que existe antes de acceder
+            DBMS_OUTPUT.PUT_LINE(EMPLEADOS(I).FIRST_NAME || &#39; &#39; || EMPLEADOS(I).SALARY);
+        END IF;
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="c.5-nested-table-a-nivel-de-base-de-datos">4C.5 NESTED TABLE a
+nivel de base de datos</h3>
+<pre class="sql"><code class="language-sql">-- Creamos el tipo a nivel de BD
+CREATE OR REPLACE TYPE EMPLEADO IS TABLE OF VARCHAR2(100);
+/
+
+DESC EMPLEADO;
+SELECT * FROM USER_TYPES;
+
+-- Lo usamos en PL/SQL
+SET SERVEROUTPUT ON
+DECLARE
+    EMPLEADOS EMPLEADO;
+BEGIN
+    EMPLEADOS := EMPLEADO(&#39;SERGIO&#39;, &#39;ALBERTO&#39;, &#39;ROSA&#39;);
+    DBMS_OUTPUT.PUT_LINE(EMPLEADOS(1));    -- SERGIO
+END;
+/</code></pre>
+<h3 id="c.6-nested-table-como-columna-de-tabla-con-store-as">4C.6 NESTED
+TABLE como columna de tabla (con STORE AS)</h3>
+<p><strong>Importante:</strong> Cuando una tabla tiene una columna de
+tipo NESTED TABLE, Oracle necesita una tabla auxiliar para almacenar los
+datos. Se indica con NESTED TABLE … STORE AS.</p>
+<pre class="sql"><code class="language-sql">-- Creamos la tabla con una columna NESTED TABLE
+CREATE TABLE EMPLES
+(
+    CODIGO NUMBER,
+    DIRECCION VARCHAR2(100),
+    DATOS EMPLEADO                         -- Columna de tipo NESTED TABLE
+)
+NESTED TABLE DATOS STORE AS TABLA_DATOS;   -- Oracle guardará los datos aquí
+
+DESC EMPLES;
+SELECT * FROM TAB;   -- Veremos tanto EMPLES como TABLA_DATOS</code></pre>
+<h3 id="c.7-nested-table-con-tipos-object-para-columnas-complejas">4C.7
+NESTED TABLE con tipos OBJECT (para columnas complejas)</h3>
+<p>Si queremos que la nested table almacene filas con varias columnas
+(no solo un VARCHAR2), usamos un tipo OBJECT:</p>
+<pre class="sql"><code class="language-sql">-- PASO 1: Creamos un tipo objeto que define la estructura de cada &quot;fila&quot; de la nested table
+CREATE OR REPLACE TYPE OBJETO_REGIONES IS OBJECT
+(
+    REGION_ID NUMBER,
+    REGION_NAME VARCHAR2(25)
+);
+/
+
+-- PASO 2: Creamos la nested table basada en ese tipo objeto
+CREATE OR REPLACE TYPE NESTED_REGIONES IS TABLE OF OBJETO_REGIONES;
+/
+
+-- PASO 3: Creamos la tabla que usa la nested table como columna
+CREATE TABLE N_REGIONES
+(
+    CODIGO NUMBER,
+    REGIONES NESTED_REGIONES
+)
+NESTED TABLE REGIONES STORE AS TABLA_REGIONES;</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-5-lobs-large-objects">SECCION 5: LOBS (Large
+Objects)</h1>
+<h2 id="qué-son-los-lobs">5.1 ¿Qué son los LOBs?</h2>
+<p>Los LOBs (Large Objects) son tipos de datos diseñados para almacenar
+datos no estructurados de gran tamaño: texto largo, imágenes, vídeos,
+documentos binarios, etc.</p>
+<p><strong>Tipos de LOBs:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Descripción</th>
+<th>Almacenamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CLOB</td>
+<td>Character LOB: texto de gran tamaño</td>
+<td>Dentro de la BD</td>
+</tr>
+<tr class="even">
+<td>BLOB</td>
+<td>Binary LOB: datos binarios (imágenes, vídeos…)</td>
+<td>Dentro de la BD</td>
+</tr>
+<tr class="odd">
+<td>BFILE</td>
+<td>Binary File: referencia a un fichero externo del SO</td>
+<td>Fuera de la BD</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Concepto clave: LOCALIZADOR.</strong> Cuando Oracle almacena
+un LOB en una tabla, la columna no contiene el dato directamente, sino
+un LOCALIZADOR (puntero) que indica dónde están los datos reales. Es
+como una dirección que apunta al valor.</p>
+<p><strong>LOBs internos vs externos:</strong> - CLOB y BLOB son
+INTERNOS: los datos viven dentro de la base de datos. - BFILE es
+EXTERNO: los datos están en un fichero del sistema operativo. La base de
+datos solo guarda la referencia.</p>
+<h2 id="crear-tablas-con-columnas-lob">5.2 Crear tablas con columnas
+LOB</h2>
+<pre class="sql"><code class="language-sql">-- Tabla con CLOB (texto grande)
+CREATE TABLE PRU_LOB
+(
+    CODIGO NUMBER,
+    NOMBRE VARCHAR2(100),
+    DATOS CLOB
+);
+
+-- Insertar datos en un CLOB
+INSERT INTO PRU_LOB VALUES(1, &#39;PEDRO&#39;, &#39;TEXTO MUY LARGO AQUI...&#39;);
+
+-- Añadir una columna BLOB (binario)
+ALTER TABLE PRU_LOB ADD (FOTO BLOB);
+
+-- Insertar con BLOB
+INSERT INTO PRU_LOB VALUES(2, &#39;ROSA&#39;, &#39;TEXTO AQUI&#39;, &#39;DATOS BINARIOS&#39;);</code></pre>
+<h2 id="empty_clob-y-empty_blob">5.3 EMPTY_CLOB() y EMPTY_BLOB()</h2>
+<p>Para insertar una fila con un LOB inicializado pero vacío (diferente
+de NULL):</p>
+<pre class="sql"><code class="language-sql">-- NULL: la columna no tiene localizador, está completamente vacía
+INSERT INTO PRU_LOB VALUES (3, &#39;JUAN&#39;, NULL, NULL);
+
+-- EMPTY: la columna tiene un localizador inicializado, pero sin datos
+INSERT INTO PRU_LOB VALUES (3, &#39;JUAN&#39;, EMPTY_CLOB(), EMPTY_BLOB());</code></pre>
+<p><strong>Diferencia importante:</strong> Un LOB en NULL no tiene
+localizador, por lo que no se le pueden aplicar operaciones DBMS_LOB. Un
+LOB con EMPTY sí tiene localizador, está listo para recibir datos.</p>
+<h2
+id="directory-conectar-oracle-con-ficheros-del-sistema-operativo">5.4
+DIRECTORY: conectar Oracle con ficheros del sistema operativo</h2>
+<p>Para trabajar con BFILE, necesitamos crear un DIRECTORY en Oracle que
+apunte a una carpeta del sistema operativo.</p>
+<pre class="sql"><code class="language-sql">-- Crear un directorio (requiere privilegio CREATE ANY DIRECTORY)
+CREATE OR REPLACE DIRECTORY FICHEROS AS &#39;/ruta/en/el/servidor&#39;;
+CREATE OR REPLACE DIRECTORY IMAGENES AS &#39;/home/oracle/imagenes&#39;;
+CREATE OR REPLACE DIRECTORY COMENTARIOS AS &#39;/home/oracle/comentarios&#39;;
+
+-- Consultar los directorios existentes
+SELECT * FROM ALL_DIRECTORIES;</code></pre>
+<p><strong>Importante:</strong> El directorio debe existir en el
+servidor donde corre Oracle, y el usuario del sistema operativo que
+ejecuta Oracle debe tener permisos de lectura/escritura sobre esa
+carpeta.</p>
+<h2 id="bfile-y-bfilename-referenciar-ficheros-externos">5.5 BFILE y
+BFILENAME: referenciar ficheros externos</h2>
+<pre class="sql"><code class="language-sql">-- Tabla con columna BFILE
+CREATE TABLE IMAGENES
+(
+    CODIGO NUMBER,
+    FOTO BFILE
+);
+
+-- Insertar usando BFILENAME dentro de un bloque PL/SQL
+DECLARE
+    FOTO BFILE;
+BEGIN
+    -- BFILENAME asocia un directorio Oracle con un nombre de fichero
+    FOTO := BFILENAME(&#39;FICHEROS&#39;, &#39;gatito1.jpg&#39;);
+    INSERT INTO IMAGENES VALUES (1, FOTO);
+END;
+/
+
+-- También se puede hacer directamente en el INSERT
+INSERT INTO IMAGENES VALUES(2, BFILENAME(&#39;FICHEROS&#39;, &#39;gatito1.jpg&#39;));</code></pre>
+<h2 id="procedimiento-para-cargar-clientes-con-bfile">5.6 Procedimiento
+para cargar clientes con BFILE</h2>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE CARGAR_CLIENTE(CODIGO NUMBER, NOMBRE VARCHAR2)
+IS
+    FOTO BFILE;
+    COMENTARIOS BFILE;
+BEGIN
+    -- Construimos los nombres de fichero dinámicamente según el código
+    FOTO := BFILENAME(&#39;IMAGENES&#39;, &#39;cliente&#39; || CODIGO || &#39;.png&#39;);
+    COMENTARIOS := BFILENAME(&#39;COMENTARIOS&#39;, &#39;comentario&#39; || CODIGO || &#39;.txt&#39;);
+
+    INSERT INTO CLIENTES VALUES(CODIGO, NOMBRE, FOTO, COMENTARIOS);
+END;
+/
+
+EXECUTE CARGAR_CLIENTE(1, &#39;ROSA&#39;);</code></pre>
+<h2 id="dbms_lob-el-paquete-para-trabajar-con-lobs">5.7 DBMS_LOB: el
+paquete para trabajar con LOBs</h2>
+<p>El paquete DBMS_LOB contiene las funciones y procedimientos para
+manipular LOBs.</p>
+<p><strong>Funciones principales de DBMS_LOB:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Función/Procedimiento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GETLENGTH(lob)</td>
+<td>Devuelve el tamaño del LOB</td>
+</tr>
+<tr class="even">
+<td>FILEEXISTS(bfile)</td>
+<td>1 si el fichero existe, 0 si no</td>
+</tr>
+<tr class="odd">
+<td>OPEN(lob, modo)</td>
+<td>Abre un LOB (LOB_READONLY o LOB_READWRITE)</td>
+</tr>
+<tr class="even">
+<td>CLOSE(lob)</td>
+<td>Cierra un LOB</td>
+</tr>
+<tr class="odd">
+<td>READ(lob, cantidad, posición, buffer)</td>
+<td>Lee datos de un LOB</td>
+</tr>
+<tr class="even">
+<td>WRITE(lob, cantidad, posición, buffer)</td>
+<td>Escribe datos en un LOB</td>
+</tr>
+<tr class="odd">
+<td>LOADFROMFILE(destino, origen, tamaño)</td>
+<td>Copia de un BFILE a un BLOB</td>
+</tr>
+<tr class="even">
+<td>CREATETEMPORARY(lob, cache)</td>
+<td>Crea un LOB temporal en memoria</td>
+</tr>
+<tr class="odd">
+<td>SUBSTR(lob, cantidad, posición)</td>
+<td>Extrae una subcadena de un CLOB</td>
+</tr>
+<tr class="even">
+<td>INSTR(lob, patrón)</td>
+<td>Busca un patrón en un CLOB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="función-que-obtiene-el-tamaño-de-un-fichero-bfile">5.7.1 Función
+que obtiene el tamaño de un fichero BFILE</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE FUNCTION TAM (DIRECTORIO VARCHAR2, CODIGO NUMBER)
+RETURN NUMBER
+IS
+    FICHERO VARCHAR2(100);
+    FOTO BFILE;
+BEGIN
+    -- Construimos el nombre del fichero
+    FICHERO := &#39;cliente&#39; || CODIGO || &#39;.jpg&#39;;
+
+    -- Lo asociamos al directorio
+    FOTO := BFILENAME(DIRECTORIO, FICHERO);
+
+    -- Comprobamos si el fichero existe
+    IF DBMS_LOB.FILEEXISTS(FOTO) = 1 THEN
+        RETURN DBMS_LOB.GETLENGTH(FOTO);   -- Devolvemos su tamaño
+    ELSE
+        RETURN 0;                            -- No existe
+    END IF;
+END;
+/
+
+SET SERVEROUTPUT ON
+EXECUTE DBMS_OUTPUT.PUT_LINE(TAM(&#39;FICHEROS&#39;, 5));</code></pre>
+<h3
+id="loadfromfile-cargar-un-fichero-externo-en-un-blob-de-la-tabla">5.7.2
+LOADFROMFILE: cargar un fichero externo en un BLOB de la tabla</h3>
+<pre class="sql"><code class="language-sql">ALTER TABLE CLIENTES ADD COMENTARIOS BLOB DEFAULT EMPTY_BLOB();
+
+CREATE OR REPLACE PROCEDURE CARGA_COMENTARIOS
+IS
+    CURSOR CLI IS SELECT * FROM CLIENTES FOR UPDATE;   -- FOR UPDATE es necesario
+    FICHERO VARCHAR2(100);
+    COMENTARIOS BFILE;
+    TEMPORAL BLOB;
+BEGIN
+    FOR C1 IN CLI LOOP
+        -- Nombre del fichero a cargar
+        FICHERO := &#39;comentarios&#39; || C1.CODIGO || &#39;.docx&#39;;
+
+        -- Asociamos el nombre de fichero al BFILE
+        COMENTARIOS := BFILENAME(&#39;FICHEROS&#39;, FICHERO);
+
+        -- Abrimos el fichero en modo lectura (OBLIGATORIO para LOADFROMFILE)
+        DBMS_LOB.OPEN(COMENTARIOS, DBMS_LOB.LOB_READONLY);
+
+        -- Creamos un LOB temporal para inicializar el localizador
+        DBMS_LOB.CREATETEMPORARY(TEMPORAL, TRUE);
+
+        -- Copiamos el contenido del fichero al LOB temporal
+        DBMS_LOB.LOADFROMFILE(TEMPORAL, COMENTARIOS, DBMS_LOB.GETLENGTH(COMENTARIOS));
+
+        -- Actualizamos la columna de la tabla con el LOB temporal
+        UPDATE CLIENTES SET COMENTARIOS = TEMPORAL WHERE CURRENT OF CLI;
+
+        -- Cerramos el fichero
+        DBMS_LOB.CLOSE(COMENTARIOS);
+    END LOOP;
+END;
+/
+
+EXECUTE CARGA_COMENTARIOS;</code></pre>
+<h3 id="read-leer-datos-de-un-lob">5.7.3 READ: leer datos de un LOB</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE CARGA_DESCRI
+IS
+    CURSOR CLI IS SELECT * FROM CLIENTES FOR UPDATE;
+    TEMPORAL CLOB;
+    CANTIDAD INTEGER := 5;     -- Cuántos caracteres leer
+    POSICION INTEGER := 1;     -- Desde qué posición
+BEGIN
+    FOR C1 IN CLI LOOP
+        -- Abrimos la columna DESCRIPCION en modo lectura
+        DBMS_LOB.OPEN(C1.DESCRIPCION, DBMS_LOB.LOB_READONLY);
+
+        -- Leemos 5 caracteres desde la posición 1 y los guardamos en TEMPORAL
+        DBMS_LOB.READ(C1.DESCRIPCION, CANTIDAD, POSICION, TEMPORAL);
+
+        INSERT INTO PRUEBA_LOB VALUES(TEMPORAL);
+
+        -- Cerramos el LOB
+        DBMS_LOB.CLOSE(C1.DESCRIPCION);
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="write-escribir-datos-en-un-lob">5.7.4 WRITE: escribir datos en
+un LOB</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE CARGA_EMPLE
+IS
+    CURSOR CLI IS SELECT * FROM EMPLOYEES;
+    TEMPORAL CLOB;
+    CANTIDAD INTEGER;
+    NOMBRE VARCHAR2(100);
+BEGIN
+    FOR C1 IN CLI LOOP
+        -- Creamos un LOB temporal (necesario para inicializar el localizador)
+        DBMS_LOB.CREATETEMPORARY(TEMPORAL, TRUE);
+
+        -- Abrimos en modo escritura
+        DBMS_LOB.OPEN(TEMPORAL, DBMS_LOB.LOB_READWRITE);
+
+        -- Preparamos el dato a escribir
+        NOMBRE := C1.FIRST_NAME || &#39; &#39; || C1.LAST_NAME;
+        CANTIDAD := LENGTH(NOMBRE);
+
+        -- Escribimos en el LOB temporal: cantidad de chars, desde posición 1
+        DBMS_LOB.WRITE(TEMPORAL, CANTIDAD, 1, NOMBRE);
+
+        -- Insertamos en la tabla
+        INSERT INTO PRUEBA_LOB1 VALUES(TEMPORAL);
+
+        -- Cerramos el LOB
+        DBMS_LOB.CLOSE(TEMPORAL);
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="substr-e-instr-funciones-sql-sobre-lobs">5.7.5 SUBSTR e INSTR:
+funciones SQL sobre LOBs</h3>
+<pre class="sql"><code class="language-sql">-- SUBSTR: extraer una porción del CLOB (10 caracteres desde la posición 1)
+SELECT DESCRIPCION, DBMS_LOB.SUBSTR(DESCRIPCION, 10, 1) AS TEXTO FROM CLIENTES;
+
+-- INSTR: buscar un carácter o cadena dentro del CLOB
+SELECT DESCRIPCION, DBMS_LOB.INSTR(DESCRIPCION, &#39;1&#39;) FROM CLIENTES;</code></pre>
+<h3 id="manejo-de-excepciones-con-lobs">5.7.6 Manejo de excepciones con
+LOBs</h3>
+<pre class="sql"><code class="language-sql">DECLARE
+    FOTO BFILE;
+BEGIN
+    FOTO := BFILENAME(&#39;F&#39;, &#39;gatito1.jpg&#39;);       -- &#39;F&#39; no existe como directorio
+    DBMS_LOB.OPEN(FOTO, DBMS_LOB.LOB_READONLY);
+EXCEPTION
+    WHEN DBMS_LOB.NOEXIST_DIRECTORY THEN         -- Excepción específica de DBMS_LOB
+        RAISE_APPLICATION_ERROR(-20000, &#39;EL DIRECTORIO NO EXISTE&#39;);
+END;
+/</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-6-plsql-nativo">SECCION 6: PL/SQL NATIVO</h1>
+<h2 id="qué-es-la-compilación-nativa-de-plsql">6.1 ¿Qué es la
+compilación nativa de PL/SQL?</h2>
+<p>Cuando creas un procedimiento, función o paquete en Oracle, el código
+PL/SQL se puede compilar de dos formas:</p>
+<p><strong>INTERPRETADO (por defecto):</strong> El código se almacena en
+el diccionario de datos y se interpreta en tiempo de ejecución. Es como
+ejecutar un script línea a línea.</p>
+<p><strong>NATIVO:</strong> El código se compila a código máquina nativo
+y se almacena en el sistema. Es más rápido en ejecución porque no
+necesita ser interpretado.</p>
+<p><strong>¿Cuándo usar nativo?</strong> El modo nativo mejora el
+rendimiento SOLO en código que sea mayoritariamente PL/SQL puro (bucles,
+asignaciones, operaciones de texto). Si el código es mayoritariamente
+SQL (SELECTs, INSERTs…), la mejora es mínima, porque el SQL se ejecuta
+igual en ambos modos.</p>
+<h2 id="parámetros-de-configuración">6.2 Parámetros de
+configuración</h2>
+<pre class="sql"><code class="language-sql">-- PLSQL_CODE_TYPE: tipo de compilación
+-- Valores: &#39;INTERPRETED&#39; (por defecto) o &#39;NATIVE&#39;
+ALTER SESSION SET PLSQL_CODE_TYPE = &#39;INTERPRETED&#39;;
+ALTER SESSION SET PLSQL_CODE_TYPE = &#39;NATIVE&#39;;
+
+-- PLSQL_OPTIMIZER_LEVEL: nivel de optimización (de 0 a 3)
+-- Recomendado: 2
+ALTER SESSION SET PLSQL_OPTIMIZER_LEVEL = 2;
+
+-- Consultar cómo está compilado un objeto
+SELECT * FROM USER_PLSQL_OBJECT_SETTINGS WHERE NAME LIKE &#39;EJEMPLO&#39;;</code></pre>
+<h2 id="ejemplo-comparativo-código-plsql-intensivo">6.3 Ejemplo
+comparativo: código PL/SQL intensivo</h2>
+<pre class="sql"><code class="language-sql">-- Ponemos modo interpretado
+ALTER SESSION SET PLSQL_CODE_TYPE = &#39;INTERPRETED&#39;;
+
+-- Procedimiento con mucho PL/SQL puro (bucles, asignaciones de texto)
+CREATE OR REPLACE PROCEDURE N1 AS
+    V VARCHAR2(1000) := &#39;A&#39;;
+    X DATE;
+    Z VARCHAR2(1000);
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSDATE, &#39;mi:ss&#39;));
+    FOR I IN 1..100000000 LOOP
+        FOR X IN 1..15 LOOP
+            V := &#39;A&#39; || SUBSTR(&#39;AAAAAA&#39;, 1, 5);
+        END LOOP;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSDATE, &#39;mi:ss&#39;));
+END;
+/
+
+SET SERVEROUTPUT ON
+EXECUTE N1;   -- Anotamos el tiempo
+
+-- Ahora compilamos en modo nativo
+ALTER SESSION SET PLSQL_CODE_TYPE = &#39;NATIVE&#39;;
+-- IMPORTANTE: hay que recompilar el procedimiento después de cambiar el modo
+ALTER PROCEDURE N1 COMPILE;
+
+EXECUTE N1;   -- El tiempo debería ser menor
+
+-- Verificamos el tipo de compilación
+SELECT * FROM USER_PLSQL_OBJECT_SETTINGS WHERE NAME LIKE &#39;N1&#39;;</code></pre>
+<h2 id="ejemplo-con-plsql-nativo-escribiendo-en-fichero">6.4 Ejemplo con
+PL/SQL nativo escribiendo en fichero</h2>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE P_NATIVO
+IS
+    TYPE TABLA IS TABLE OF VARCHAR2(100) INDEX BY PLS_INTEGER;
+    T1 TABLA;
+    FICHERO UTL_FILE.FILE_TYPE;
+BEGIN
+    FICHERO := UTL_FILE.FOPEN(&#39;COMENTARIOS&#39;, &#39;nativo.txt&#39;, &#39;w&#39;);
+    FOR I IN 1..10000000 LOOP
+        T1(I) := &#39;PRUEBA DE PL/SQL NATIVO--&gt;&#39; || I;
+        UTL_FILE.PUT_LINE(FICHERO, T1(I));
+    END LOOP;
+    UTL_FILE.FCLOSE(FICHERO);
+END;
+/
+
+-- Comparar tiempos entre INTERPRETED y NATIVE
+SET TIMING ON
+EXECUTE P_NATIVO;</code></pre>
+<p><strong>Conclusión:</strong> Si el código tiene mucho PL/SQL puro y
+poco SQL, el modo nativo puede ser notablemente más rápido. Si tiene
+mucho SQL, la diferencia es mínima.</p>
+<hr />
+<hr />
+<h1 id="seccion-7-sobrecarga-de-procedimientos-en-plsql">SECCION 7:
+SOBRECARGA DE PROCEDIMIENTOS EN PL/SQL</h1>
+<h2 id="qué-es-la-sobrecarga-overloading">7.1 ¿Qué es la sobrecarga
+(overloading)?</h2>
+<p>La sobrecarga permite tener varias funciones o procedimientos con EL
+MISMO NOMBRE pero con DIFERENTES parámetros dentro de un mismo paquete.
+Oracle distingue cuál ejecutar según el número y/o tipo de los
+argumentos que le pasamos.</p>
+<p><strong>Regla:</strong> La sobrecarga SOLO es posible dentro de
+paquetes (PACKAGE). No se pueden tener dos funciones independientes con
+el mismo nombre.</p>
+<p><strong>¿Para qué sirve en un entorno real?</strong> Para crear
+interfaces simples y consistentes. Por ejemplo, una función CONCATENAR
+que funcione tanto con números como con textos o fechas, sin obligar al
+programador a recordar nombres diferentes.</p>
+<h2 id="ejemplo-completo-de-sobrecarga">7.2 Ejemplo completo de
+sobrecarga</h2>
+<pre class="sql"><code class="language-sql">-- CABECERA: declaramos tres funciones con el mismo nombre pero diferentes parámetros
+CREATE OR REPLACE PACKAGE SOBRECARGA AS
+    FUNCTION CONCATENAR(A NUMBER, B NUMBER) RETURN NUMBER;         -- Dos números
+    FUNCTION CONCATENAR(A VARCHAR2, B VARCHAR2) RETURN VARCHAR2;   -- Dos textos
+    FUNCTION CONCATENAR(A DATE, B NUMBER) RETURN DATE;             -- Fecha + número
+END SOBRECARGA;
+/
+
+-- CUERPO: implementamos cada versión
+CREATE OR REPLACE PACKAGE BODY SOBRECARGA AS
+
+    -- Versión para números: los suma
+    FUNCTION CONCATENAR(A NUMBER, B NUMBER) RETURN NUMBER
+    IS
+    BEGIN
+        RETURN A + B;
+    END CONCATENAR;
+
+    -- Versión para textos: los concatena con espacio
+    FUNCTION CONCATENAR(A VARCHAR2, B VARCHAR2) RETURN VARCHAR2
+    IS
+    BEGIN
+        RETURN A || &#39; &#39; || B;
+    END;
+
+    -- Versión para fecha + número: suma días a la fecha
+    FUNCTION CONCATENAR(A DATE, B NUMBER) RETURN DATE
+    IS
+    BEGIN
+        RETURN A + B;
+    END;
+
+END SOBRECARGA;
+/
+
+-- PRUEBAS: Oracle elige automáticamente la versión correcta
+SET SERVEROUTPUT ON
+EXECUTE DBMS_OUTPUT.PUT_LINE(SOBRECARGA.CONCATENAR(&#39;ALBERTO&#39;, &#39;PEREZ&#39;));  -- Textos
+EXECUTE DBMS_OUTPUT.PUT_LINE(SOBRECARGA.CONCATENAR(10, 30));               -- Números
+EXECUTE DBMS_OUTPUT.PUT_LINE(SOBRECARGA.CONCATENAR(SYSDATE, 10));          -- Fecha</code></pre>
+<h2 id="ejemplo-avanzado-suma_salarios-sobrecargada">7.3 Ejemplo
+avanzado: SUMA_SALARIOS sobrecargada</h2>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PACKAGE SOBRECARGA
+IS
+    FUNCTION SUMA_SALARIOS RETURN NUMBER;                              -- Sin argumentos
+    FUNCTION SUMA_SALARIOS(CODIGO NUMBER) RETURN NUMBER;               -- Un departamento
+    FUNCTION SUMA_SALARIOS(TRABAJO VARCHAR2) RETURN NUMBER;            -- Un tipo de trabajo
+    FUNCTION SUMA_SALARIOS(CODIGO NUMBER, MIN_SALARIO NUMBER) RETURN NUMBER;  -- Departamento + salario mínimo
+END;
+/
+
+CREATE OR REPLACE PACKAGE BODY SOBRECARGA
+IS
+    TOTAL_SALARIOS NUMBER;
+
+    -- Sin argumentos: suma total
+    FUNCTION SUMA_SALARIOS RETURN NUMBER IS
+    BEGIN
+        SELECT SUM(SALARY) INTO TOTAL_SALARIOS FROM EMPLOYEES;
+        RETURN TOTAL_SALARIOS;
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20000, &#39;ERROR: &#39; || SQLCODE || &#39;-&#39; || SQLERRM);
+    END;
+
+    -- Un NUMBER: suma por departamento
+    FUNCTION SUMA_SALARIOS(CODIGO NUMBER) RETURN NUMBER IS
+    BEGIN
+        SELECT SUM(SALARY) INTO TOTAL_SALARIOS FROM EMPLOYEES
+        WHERE DEPARTMENT_ID = CODIGO;
+        RETURN TOTAL_SALARIOS;
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20000, &#39;ERROR: &#39; || SQLCODE || &#39;-&#39; || SQLERRM);
+    END;
+
+    -- Un VARCHAR2: suma por tipo de trabajo
+    FUNCTION SUMA_SALARIOS(TRABAJO VARCHAR2) RETURN NUMBER IS
+    BEGIN
+        SELECT SUM(SALARY) INTO TOTAL_SALARIOS FROM EMPLOYEES
+        WHERE JOB_ID = TRABAJO;
+        RETURN TOTAL_SALARIOS;
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20000, &#39;ERROR: &#39; || SQLCODE || &#39;-&#39; || SQLERRM);
+    END;
+
+    -- Dos NUMBER: suma por departamento con salario mínimo
+    FUNCTION SUMA_SALARIOS(CODIGO NUMBER, MIN_SALARIO NUMBER) RETURN NUMBER IS
+    BEGIN
+        SELECT SUM(SALARY) INTO TOTAL_SALARIOS FROM EMPLOYEES
+        WHERE DEPARTMENT_ID = CODIGO AND SALARY &gt; MIN_SALARIO;
+        RETURN TOTAL_SALARIOS;
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20000, &#39;ERROR: &#39; || SQLCODE || &#39;-&#39; || SQLERRM);
+    END;
+
+END SOBRECARGA;
+/
+
+-- Probamos las 4 versiones
+EXECUTE DBMS_OUTPUT.PUT_LINE(SOBRECARGA.SUMA_SALARIOS);
+EXECUTE DBMS_OUTPUT.PUT_LINE(SOBRECARGA.SUMA_SALARIOS(10));
+EXECUTE DBMS_OUTPUT.PUT_LINE(SOBRECARGA.SUMA_SALARIOS(&#39;AD_VP&#39;));
+EXECUTE DBMS_OUTPUT.PUT_LINE(SOBRECARGA.SUMA_SALARIOS(10, 4000));</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-8-sql-dinamico-en-plsql">SECCION 8: SQL DINAMICO EN
+PL/SQL</h1>
+<h2 id="qué-es-el-sql-dinámico">8.1 ¿Qué es el SQL dinámico?</h2>
+<p>El SQL dinámico permite ejecutar sentencias SQL que se construyen
+como cadenas de texto en tiempo de ejecución. Esto es necesario
+cuando:</p>
+<ul>
+<li>Necesitas ejecutar DDL (CREATE, ALTER, DROP) desde PL/SQL, cosa que
+PL/SQL normal no permite.</li>
+<li>La sentencia SQL no se conoce en el momento de la compilación (por
+ejemplo, el nombre de la tabla viene como parámetro).</li>
+</ul>
+<p><strong>Dos formas de trabajar con SQL dinámico:</strong></p>
+<ol type="1">
+<li><strong>SQL Dinámico Nativo (EXECUTE IMMEDIATE):</strong> Más simple
+y directo.</li>
+<li><strong>Paquete DBMS_SQL:</strong> Más complejo pero más flexible,
+especialmente cuando no conoces el número de columnas o variables en
+tiempo de compilación.</li>
+</ol>
+<hr />
+<h2 id="parte-a-execute-immediate-sql-dinámico-nativo">PARTE A: EXECUTE
+IMMEDIATE (SQL Dinámico Nativo)</h2>
+<h3 id="a.1-sintaxis-básica">8A.1 Sintaxis básica</h3>
+<pre class="sql"><code class="language-sql">EXECUTE IMMEDIATE &#39;cadena_sql&#39;;
+EXECUTE IMMEDIATE cadena_sql INTO variable USING parametro;
+EXECUTE IMMEDIATE cadena_sql BULK COLLECT INTO coleccion USING parametro;</code></pre>
+<h3 id="a.2-authid-current_user-vs-authid-definer">8A.2 AUTHID
+CURRENT_USER vs AUTHID DEFINER</h3>
+<p>Cuando un procedimiento ejecuta SQL dinámico, necesitamos indicar con
+qué privilegios se ejecuta:</p>
+<ul>
+<li><strong>AUTHID DEFINER (por defecto):</strong> Se ejecuta con los
+privilegios del usuario que CREÓ el procedimiento.</li>
+<li><strong>AUTHID CURRENT_USER:</strong> Se ejecuta con los privilegios
+del usuario que LLAMA al procedimiento.</li>
+</ul>
+<p>Para DDL dinámico, es habitual usar AUTHID CURRENT_USER para que cada
+usuario cree objetos en su propio esquema.</p>
+<h3 id="a.3-ejemplo-crear-tablas-dinámicamente">8A.3 Ejemplo: crear
+tablas dinámicamente</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE CREAR_TABLA(NOMBRE_TABLA VARCHAR2, COLUMNAS VARCHAR2)
+AUTHID CURRENT_USER                     -- Se ejecuta con los privilegios del que llama
+IS
+BEGIN
+    -- Construimos el comando DDL como cadena y lo ejecutamos
+    EXECUTE IMMEDIATE &#39;CREATE TABLE &#39; || NOMBRE_TABLA || &#39;(&#39; || COLUMNAS || &#39;)&#39;;
+END;
+/
+
+-- Probamos: crea la tabla PRUEBA con dos columnas
+EXECUTE CREAR_TABLA(&#39;PRUEBA&#39;, &#39;CODIGO NUMBER, DATOS VARCHAR2(100)&#39;);</code></pre>
+<h3 id="a.4-ejemplo-mejorado-con-depuración">8A.4 Ejemplo mejorado con
+depuración</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE CREAR_TABLA1(NOMBRE_TABLA VARCHAR2, COLUMNAS VARCHAR2)
+AUTHID CURRENT_USER
+IS
+    COMANDO VARCHAR2(100);
+BEGIN
+    -- Primero construimos el comando en una variable
+    COMANDO := &#39;CREATE TABLE &#39; || NOMBRE_TABLA || &#39;(&#39; || COLUMNAS || &#39;)&#39;;
+
+    -- Lo mostramos para depurar
+    DBMS_OUTPUT.PUT_LINE(COMANDO);
+
+    -- Lo ejecutamos
+    EXECUTE IMMEDIATE COMANDO;
+END;
+/</code></pre>
+<h3 id="a.5-sqlrowcount-con-dml-dinámico">8A.5 SQL%ROWCOUNT con DML
+dinámico</h3>
+<p>SQL%ROWCOUNT nos dice cuántas filas afectó el último DML
+ejecutado.</p>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE FUNCTION EJEMPLO_DML
+RETURN NUMBER
+AUTHID CURRENT_USER
+IS
+    COMANDO VARCHAR2(100);
+    FILAS NUMBER;
+BEGIN
+    COMANDO := &#39;DELETE FROM PRU1&#39;;
+    DBMS_OUTPUT.PUT_LINE(COMANDO);         -- Depuración
+    EXECUTE IMMEDIATE COMANDO;
+    FILAS := SQL%ROWCOUNT;                 -- Filas afectadas por el DELETE
+    RETURN FILAS;
+END;
+/
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(&#39;SE HAN BORRADO &#39; || EJEMPLO_DML || &#39; FILAS&#39;);
+END;
+/</code></pre>
+<h3 id="a.6-dml-dinámico-con-condición-variable">8A.6 DML dinámico con
+condición variable</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE FUNCTION EJEMPLO_DML(CONDICION VARCHAR2)
+RETURN NUMBER
+AUTHID CURRENT_USER
+IS
+    COMANDO VARCHAR2(100);
+    FILAS NUMBER;
+BEGIN
+    COMANDO := &#39;DELETE FROM PRU1 WHERE &#39; || CONDICION;
+    DBMS_OUTPUT.PUT_LINE(COMANDO);
+    EXECUTE IMMEDIATE(COMANDO);
+    FILAS := SQL%ROWCOUNT;
+    RETURN FILAS;
+END;
+/
+
+-- Uso:
+DECLARE
+    CONDICION VARCHAR2(100);
+    NUM_FILAS NUMBER;
+BEGIN
+    CONDICION := &#39;CODIGO=1&#39;;
+    NUM_FILAS := EJEMPLO_DML(CONDICION);
+    DBMS_OUTPUT.PUT_LINE(&#39;SE HAN BORRADO &#39; || NUM_FILAS || &#39; FILAS&#39;);
+END;
+/</code></pre>
+<h3
+id="a.7-using-variables-bind-importantisimo-para-rendimiento-y-seguridad">8A.7
+USING: variables bind (IMPORTANTISIMO para rendimiento y seguridad)</h3>
+<p>La cláusula USING permite usar VARIABLES BIND (placeholders con “:”)
+en lugar de concatenar valores directamente. Ventajas:</p>
+<ol type="1">
+<li><strong>Rendimiento:</strong> Oracle reutiliza el plan de ejecución
+de la sentencia.</li>
+<li><strong>Seguridad:</strong> Previene inyección SQL.</li>
+</ol>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE FUNCTION NUM_EMPLE(DEPARTAMENTO NUMBER)
+RETURN NUMBER
+IS
+    COMANDO VARCHAR2(200);
+    NUM_EMPLEADOS NUMBER;
+BEGIN
+    -- :DEPARTAMENTO es un placeholder (variable bind)
+    COMANDO := &#39;SELECT COUNT(*) FROM EMPLOYEES WHERE DEPARTMENT_ID = :DEPARTAMENTO&#39;;
+
+    -- INTO recibe el resultado, USING enlaza el valor al placeholder
+    EXECUTE IMMEDIATE COMANDO INTO NUM_EMPLEADOS USING DEPARTAMENTO;
+
+    RETURN NUM_EMPLEADOS;
+END;
+/
+
+DECLARE
+    DEPART NUMBER;
+    EMPLE NUMBER;
+BEGIN
+    DEPART := 100;
+    EMPLE := NUM_EMPLE(DEPART);
+    DBMS_OUTPUT.PUT_LINE(&#39;HAY &#39; || EMPLE || &#39; EMPLEADOS EN EL DEPARTAMENTO &#39; || DEPART);
+END;
+/</code></pre>
+<h3 id="a.8-execute-immediate-con-bulk-collect-into-y-using">8A.8
+EXECUTE IMMEDIATE con BULK COLLECT INTO y USING</h3>
+<p>Combina todo: SQL dinámico que devuelve múltiples filas en una
+colección.</p>
+<pre class="sql"><code class="language-sql">DECLARE
+    -- Definimos un RECORD personalizado
+    TYPE EMPLE_TYPE IS RECORD
+    (
+        NOMBRE_COMPLETO VARCHAR2(100),
+        SALARIO NUMBER,
+        IMPUESTOS NUMBER
+    );
+
+    -- INDEX BY TABLE de ese tipo
+    TYPE EMPLEADO IS TABLE OF EMPLE_TYPE INDEX BY PLS_INTEGER;
+    EMPLEADOS EMPLEADO;
+
+    CONDICION NUMBER;
+    COMANDO VARCHAR2(1000);
+
+BEGIN
+    CONDICION := 5000;
+
+    -- q&#39;[...]&#39; es el mecanismo de quoting alternativo de Oracle
+    -- Evita problemas con las comillas simples dentro de la cadena
+    COMANDO := q&#39;[ SELECT FIRST_NAME ||&#39; &#39;|| LAST_NAME, SALARY, SALARY*15/100
+                   FROM EMPLOYEES
+                   WHERE SALARY &gt; :CONDICION ORDER BY SALARY DESC]&#39;;
+
+    -- BULK COLLECT INTO carga todas las filas de golpe
+    EXECUTE IMMEDIATE COMANDO BULK COLLECT INTO EMPLEADOS USING CONDICION;
+
+    FOR X IN 1..EMPLEADOS.COUNT()
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            EMPLEADOS(X).NOMBRE_COMPLETO || &#39; &#39; ||
+            EMPLEADOS(X).SALARIO || &#39; &#39; ||
+            EMPLEADOS(X).IMPUESTOS
+        );
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="a.9-execute-immediate-con-ref-cursor">8A.9 EXECUTE IMMEDIATE con
+REF CURSOR</h3>
+<p>Otra forma de conseguir lo mismo: abrir un REF CURSOR con la cadena
+dinámica.</p>
+<pre class="sql"><code class="language-sql">DECLARE
+    TYPE EMPLE_TYPE IS RECORD
+    (
+        NOMBRE_COMPLETO VARCHAR2(100),
+        SALARIO NUMBER,
+        IMPUESTOS NUMBER
+    );
+
+    TYPE EMPLEADO IS TABLE OF EMPLE_TYPE INDEX BY PLS_INTEGER;
+    EMPLEADOS EMPLEADO;
+
+    CONDICION NUMBER;
+    COMANDO VARCHAR2(1000);
+
+    -- Declaramos un REF CURSOR
+    TYPE V_CURSOR IS REF CURSOR;
+    C1 V_CURSOR;
+
+BEGIN
+    CONDICION := 5000;
+    COMANDO := q&#39;[ SELECT FIRST_NAME ||&#39; &#39;|| LAST_NAME, SALARY, SALARY*15/100
+                   FROM EMPLOYEES
+                   WHERE SALARY &gt; :CONDICION ORDER BY SALARY DESC]&#39;;
+
+    -- Abrimos el cursor con la cadena dinámica
+    OPEN C1 FOR COMANDO USING CONDICION;
+
+    -- Hacemos FETCH BULK COLLECT desde el cursor
+    FETCH C1 BULK COLLECT INTO EMPLEADOS;
+
+    FOR X IN 1..EMPLEADOS.COUNT()
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            EMPLEADOS(X).NOMBRE_COMPLETO || &#39; &#39; ||
+            EMPLEADOS(X).SALARIO || &#39; &#39; ||
+            EMPLEADOS(X).IMPUESTOS
+        );
+    END LOOP;
+END;
+/</code></pre>
+<h3 id="a.10-paquete-gest_emple-con-sql-dinámico">8A.10 Paquete
+GEST_EMPLE con SQL dinámico</h3>
+<pre class="sql"><code class="language-sql">-- CABECERA
+CREATE OR REPLACE PACKAGE GEST_EMPLE
+IS
+    TYPE EMPLEADOS IS TABLE OF EMPLOYEES%ROWTYPE;
+    FUNCTION LISTA_EMPLEADOS(CONDICION VARCHAR2) RETURN EMPLEADOS;
+    PROCEDURE DATOS_EMPLEADOS(COLUMNAS VARCHAR2, CODIGO NUMBER);
+END;
+/
+
+-- CUERPO
+CREATE OR REPLACE PACKAGE BODY GEST_EMPLE
+IS
+    -- Función: recibe una condición como texto y devuelve los empleados
+    FUNCTION LISTA_EMPLEADOS(CONDICION VARCHAR2) RETURN EMPLEADOS
+    IS
+        RESULTADO EMPLEADOS;
+        COMANDO VARCHAR2(100);
+    BEGIN
+        COMANDO := &#39;SELECT * FROM EMPLOYEES WHERE &#39; || CONDICION;
+        EXECUTE IMMEDIATE COMANDO BULK COLLECT INTO RESULTADO;
+        RETURN RESULTADO;
+    END;
+
+    -- Procedimiento: usa REF CURSOR + USING para consulta dinámica
+    PROCEDURE DATOS_EMPLEADOS(COLUMNAS VARCHAR2, CODIGO NUMBER)
+    IS
+        COMANDO VARCHAR2(100);
+        TYPE TIPO_RESULTADOS IS REF CURSOR;
+        RESULTADOS TIPO_RESULTADOS;
+        TYPE TIPO_DATOS IS TABLE OF EMPLOYEES%ROWTYPE;
+        DATOS TIPO_DATOS;
+    BEGIN
+        COMANDO := &#39;SELECT * FROM EMPLOYEES WHERE DEPARTMENT_ID = :CODIGO&#39;;
+        OPEN RESULTADOS FOR COMANDO USING CODIGO;
+        FETCH RESULTADOS BULK COLLECT INTO DATOS;
+        FOR I IN 1..DATOS.COUNT LOOP
+            DBMS_OUTPUT.PUT_LINE(DATOS(I).FIRST_NAME);
+        END LOOP;
+    END;
+END;
+/
+
+-- Pruebas
+DECLARE
+    EMPLEADOS GEST_EMPLE.EMPLEADOS;
+BEGIN
+    EMPLEADOS := GEST_EMPLE.LISTA_EMPLEADOS(&#39;DEPARTMENT_ID=30&#39;);
+    FOR I IN 1..EMPLEADOS.COUNT LOOP
+        DBMS_OUTPUT.PUT_LINE(EMPLEADOS(I).FIRST_NAME);
+    END LOOP;
+END;
+/
+
+EXECUTE GEST_EMPLE.DATOS_EMPLEADOS(&#39;FIRST_NAME,SALARY&#39;, 30);</code></pre>
+<hr />
+<h2 id="parte-b-dbms_sql">PARTE B: DBMS_SQL</h2>
+<h3 id="b.1-qué-es-dbms_sql">8B.1 ¿Qué es DBMS_SQL?</h3>
+<p>Es un paquete que proporciona una forma alternativa (y más compleja)
+de ejecutar SQL dinámico. Se usa cuando EXECUTE IMMEDIATE no es
+suficiente, por ejemplo cuando no conocemos en tiempo de compilación
+cuántas columnas devolverá una SELECT o el tipo de los datos.</p>
+<h3 id="b.2-flujo-de-trabajo-con-dbms_sql">8B.2 Flujo de trabajo con
+DBMS_SQL</h3>
+<pre><code class="language-sql">1. OPEN_CURSOR      → Abre un cursor y devuelve un ID numérico
+2. PARSE             → Analiza (parsea) la sentencia SQL
+3. BIND_VARIABLE     → Enlaza valores a las variables bind (:nombre)
+4. DEFINE_COLUMN     → (Solo para SELECT) Define las columnas de salida
+5. EXECUTE           → Ejecuta la sentencia
+6. FETCH_ROWS        → (Solo para SELECT) Recupera filas una a una
+7. COLUMN_VALUE      → (Solo para SELECT) Lee el valor de cada columna
+8. CLOSE_CURSOR      → Cierra el cursor</code></pre>
+<h3 id="b.3-ejemplo-crear-una-tabla-con-dbms_sql">8B.3 Ejemplo: crear
+una tabla con DBMS_SQL</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE CREAR_TABLA(TABLA VARCHAR2, COLUMNAS VARCHAR2)
+AUTHID CURRENT_USER
+IS
+    ID_CURSOR INTEGER;        -- ID del cursor
+    NUM_FILAS INTEGER;        -- Filas afectadas (0 para DDL)
+BEGIN
+    -- Paso 1: Abrimos el cursor
+    ID_CURSOR := DBMS_SQL.OPEN_CURSOR;
+
+    -- Paso 2: Parseamos el comando
+    DBMS_SQL.PARSE(ID_CURSOR,
+        &#39;CREATE TABLE &#39; || TABLA || &#39;(&#39; || COLUMNAS || &#39;)&#39;,
+        DBMS_SQL.NATIVE);
+
+    -- Paso 3: Ejecutamos (para DDL no hay BIND ni DEFINE)
+    NUM_FILAS := DBMS_SQL.EXECUTE(ID_CURSOR);
+
+    -- Paso 4: Cerramos
+    DBMS_SQL.CLOSE_CURSOR(ID_CURSOR);
+
+    DBMS_OUTPUT.PUT_LINE(NUM_FILAS);  -- 0 para DDL
+END;
+/
+
+BEGIN
+    CREAR_TABLA(&#39;T1&#39;, &#39;CODIGO NUMBER, DATOS VARCHAR2(100)&#39;);
+END;
+/</code></pre>
+<h3 id="b.4-bind_variable-enlazar-valores-a-placeholders">8B.4
+BIND_VARIABLE: enlazar valores a placeholders</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE MOD_COLUMNA(
+    TABLA VARCHAR2,
+    COLUMNA VARCHAR2,
+    VALOR_ANTIGUO VARCHAR2,
+    VALOR_NUEVO VARCHAR2)
+AUTHID CURRENT_USER
+IS
+    ID_CURSOR INTEGER;
+    NUM_FILAS NUMBER;
+BEGIN
+    ID_CURSOR := DBMS_SQL.OPEN_CURSOR;
+
+    -- La sentencia tiene dos placeholders: :VALOR_NUEVO y :VALOR_ANTIGUO
+    DBMS_SQL.PARSE(ID_CURSOR,
+        &#39;UPDATE &#39; || TABLA || &#39; SET &#39; || COLUMNA || &#39; = :VALOR_NUEVO WHERE &#39; ||
+        COLUMNA || &#39; = :VALOR_ANTIGUO&#39;,
+        DBMS_SQL.NATIVE);
+
+    -- Enlazamos los valores a los placeholders
+    DBMS_SQL.BIND_VARIABLE(ID_CURSOR, &#39;:VALOR_ANTIGUO&#39;, VALOR_ANTIGUO);
+    DBMS_SQL.BIND_VARIABLE(ID_CURSOR, &#39;:VALOR_NUEVO&#39;, VALOR_NUEVO);
+
+    NUM_FILAS := DBMS_SQL.EXECUTE(ID_CURSOR);
+    DBMS_SQL.CLOSE_CURSOR(ID_CURSOR);
+    DBMS_OUTPUT.PUT_LINE(NUM_FILAS || &#39; MODIFICADAS&#39;);
+END;
+/
+
+EXECUTE MOD_COLUMNA(&#39;REGIONES&#39;, &#39;REGION_NAME&#39;, &#39;Asia&#39;, &#39;ASIA&#39;);</code></pre>
+<h3 id="b.5-bind_array-inserción-masiva-con-arrays">8B.5 BIND_ARRAY:
+inserción masiva con arrays</h3>
+<p>BIND_ARRAY permite enlazar arrays completos a un cursor, insertando
+múltiples filas de una sola ejecución.</p>
+<pre class="sql"><code class="language-sql">DECLARE
+    ID_CURSOR INTEGER;
+    NUM_FILAS INTEGER;
+
+    -- Los tipos NUMBER_TABLE y VARCHAR2_TABLE están predefinidos en DBMS_SQL
+    CODIGOS DBMS_SQL.NUMBER_TABLE;
+    REGIONES DBMS_SQL.VARCHAR2_TABLE;
+
+BEGIN
+    -- Cargamos los arrays con los datos
+    CODIGOS(1) := 10;     REGIONES(1) := &#39;AUSTRALIA&#39;;
+    CODIGOS(2) := 20;     REGIONES(2) := &#39;ANTARTIDA&#39;;
+    CODIGOS(3) := 30;     REGIONES(3) := &#39;NUEVA ZELANDA&#39;;
+
+    ID_CURSOR := DBMS_SQL.OPEN_CURSOR;
+    DBMS_SQL.PARSE(ID_CURSOR,
+        &#39;INSERT INTO REGIONES VALUES (:COD, :REG)&#39;,
+        DBMS_SQL.NATIVE);
+
+    -- Enlazamos los arrays completos (no valores individuales)
+    DBMS_SQL.BIND_ARRAY(ID_CURSOR, &#39;:COD&#39;, CODIGOS);
+    DBMS_SQL.BIND_ARRAY(ID_CURSOR, &#39;:REG&#39;, REGIONES);
+
+    -- Un solo EXECUTE inserta las 3 filas
+    NUM_FILAS := DBMS_SQL.EXECUTE(ID_CURSOR);
+    DBMS_SQL.CLOSE_CURSOR(ID_CURSOR);
+END;
+/</code></pre>
+<h3
+id="b.6-select-con-dbms_sql-define_column-fetch_rows-column_value">8B.6
+SELECT con DBMS_SQL: DEFINE_COLUMN + FETCH_ROWS + COLUMN_VALUE</h3>
+<p>Para SELECTs necesitamos pasos adicionales: definir las columnas de
+salida, hacer fetch y leer los valores.</p>
+<pre class="sql"><code class="language-sql">-- Función que busca un empleado por código
+CREATE OR REPLACE FUNCTION BUSCAR_EMPLEADO(CODIGO NUMBER)
+RETURN VARCHAR2
+IS
+    ID_CURSOR INTEGER;
+    NUM_FILAS INTEGER;
+    NOMBRE VARCHAR2(100);
+BEGIN
+    ID_CURSOR := DBMS_SQL.OPEN_CURSOR;
+
+    DBMS_SQL.PARSE(ID_CURSOR,
+        &#39;SELECT FIRST_NAME, SALARY FROM EMPLOYEES WHERE EMPLOYEE_ID = :COD&#39;,
+        DBMS_SQL.NATIVE);
+
+    -- DEFINE_COLUMN: le decimos que la columna 1 es VARCHAR2 de hasta 20 chars
+    DBMS_SQL.DEFINE_COLUMN(ID_CURSOR, 1, NOMBRE, 20);
+
+    -- Enlazamos el valor al placeholder
+    DBMS_SQL.BIND_VARIABLE(ID_CURSOR, &#39;:COD&#39;, CODIGO);
+
+    -- Ejecutamos
+    NUM_FILAS := DBMS_SQL.EXECUTE(ID_CURSOR);
+
+    -- FETCH_ROWS: recupera la siguiente fila. Devuelve 0 si no hay más filas
+    IF DBMS_SQL.FETCH_ROWS(ID_CURSOR) = 0 THEN
+        RETURN &#39;NO EXISTE EL EMPLEADO&#39;;
+    END IF;
+
+    -- COLUMN_VALUE: lee el valor de la columna 1 de la fila actual
+    DBMS_SQL.COLUMN_VALUE(ID_CURSOR, 1, NOMBRE);
+
+    DBMS_SQL.CLOSE_CURSOR(ID_CURSOR);
+    RETURN NOMBRE;
+END;
+/
+
+SET SERVEROUTPUT ON
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(BUSCAR_EMPLEADO(100));
+    DBMS_OUTPUT.PUT_LINE(BUSCAR_EMPLEADO(0));    -- No existe
+END;
+/</code></pre>
+<h3 id="b.7-select-múltiple-recorrer-varias-filas-con-loop">8B.7 SELECT
+múltiple: recorrer varias filas con LOOP</h3>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE PROCEDURE BUSCAR_EMPLEADO1(SALARIO NUMBER)
+IS
+    ID_CURSOR INTEGER;
+    NUM_FILAS INTEGER;
+    NOMBRE VARCHAR2(100);
+    APELLIDO VARCHAR2(100);
+BEGIN
+    ID_CURSOR := DBMS_SQL.OPEN_CURSOR;
+
+    DBMS_SQL.PARSE(ID_CURSOR,
+        &#39;SELECT FIRST_NAME, LAST_NAME FROM EMPLOYEES WHERE SALARY &gt; :SALARIO&#39;,
+        DBMS_SQL.NATIVE);
+
+    -- Definimos las DOS columnas de salida
+    DBMS_SQL.DEFINE_COLUMN(ID_CURSOR, 1, NOMBRE, 20);
+    DBMS_SQL.DEFINE_COLUMN(ID_CURSOR, 2, APELLIDO, 20);
+
+    DBMS_SQL.BIND_VARIABLE(ID_CURSOR, &#39;:SALARIO&#39;, SALARIO);
+
+    NUM_FILAS := DBMS_SQL.EXECUTE(ID_CURSOR);
+
+    -- Recorremos todas las filas
+    LOOP
+        IF DBMS_SQL.FETCH_ROWS(ID_CURSOR) = 0 THEN
+            EXIT;     -- No hay más filas, salimos del bucle
+        END IF;
+
+        DBMS_SQL.COLUMN_VALUE(ID_CURSOR, 1, NOMBRE);
+        DBMS_SQL.COLUMN_VALUE(ID_CURSOR, 2, APELLIDO);
+        DBMS_OUTPUT.PUT_LINE(&#39;NOMBRE: &#39; || NOMBRE || &#39; APELLIDO: &#39; || APELLIDO);
+    END LOOP;
+
+    DBMS_SQL.CLOSE_CURSOR(ID_CURSOR);
+END;
+/
+
+SET SERVEROUTPUT ON
+BEGIN
+    BUSCAR_EMPLEADO1(5000);
+END;
+/</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-9-cache-con-plsql-result-caching">SECCION 9: CACHE CON
+PL/SQL — RESULT CACHING</h1>
+<h2 id="qué-es-el-result-caching">9.1 ¿Qué es el Result Caching?</h2>
+<p>RESULT CACHING permite que los resultados de consultas SQL y
+funciones PL/SQL se almacenen en una zona especial de la memoria (dentro
+de la SGA, concretamente en la RESULT CACHE). Si se ejecuta la misma
+consulta o función con los mismos parámetros, Oracle devuelve el
+resultado directamente de la caché en lugar de volver a ejecutar la
+SQL.</p>
+<p><strong>¿Cuándo es útil?</strong> Para funciones o consultas que se
+ejecutan frecuentemente y cuyas tablas subyacentes no cambian a menudo.
+La caché se invalida automáticamente cuando los datos de la tabla se
+modifican.</p>
+<p><strong>Ubicación en la SGA:</strong></p>
+<pre><code class="language-sql">SGA (System Global Area)
+  ├── Library Cache
+  ├── Diccionario de Datos
+  └── RESULT CACHE  ← Aquí se almacenan los resultados cacheados</code></pre>
+<h2 id="configuración-del-result-cache">9.2 Configuración del Result
+Cache</h2>
+<pre class="sql"><code class="language-sql">-- Ver la configuración actual (conectado como SYSTEM)
+SHOW PARAMETER RESULT_CACHE_MAX_SIZE;
+SELECT NAME, VALUE FROM V$PARAMETER WHERE NAME LIKE &#39;%result_cache%&#39;;
+
+-- Modificar el tamaño máximo de la caché
+ALTER SYSTEM SET RESULT_CACHE_MAX_SIZE = 100M;
+
+-- Modo de la caché:
+-- MANUAL (por defecto): solo se cachean las consultas que lo soliciten explícitamente
+-- FORCE: se cachean TODAS las consultas automáticamente
+ALTER SYSTEM SET RESULT_CACHE_MODE = &#39;MANUAL&#39;;
+ALTER SYSTEM SET RESULT_CACHE_MODE = &#39;FORCE&#39;;</code></pre>
+<h2 id="paquete-dbms_result_cache">9.3 Paquete DBMS_RESULT_CACHE</h2>
+<pre class="sql"><code class="language-sql">SET SERVEROUTPUT ON
+
+BEGIN
+    -- Ver el estado de la caché (ENABLED/DISABLED)
+    DBMS_OUTPUT.PUT_LINE(DBMS_RESULT_CACHE.STATUS);
+
+    -- Informe detallado de la memoria caché
+    DBMS_RESULT_CACHE.MEMORY_REPORT;
+
+    -- Vaciar (limpiar) toda la caché
+    DBMS_RESULT_CACHE.FLUSH;
+END;
+/</code></pre>
+<h2 id="hint-result_cache-en-consultas-sql">9.4 HINT RESULT_CACHE en
+consultas SQL</h2>
+<p>En modo MANUAL, usamos el HINT /<em>+ RESULT_CACHE </em>/ para
+indicar a Oracle que cachee una consulta específica.</p>
+<pre class="sql"><code class="language-sql">-- Esta consulta se cacheará
+SELECT /*+ RESULT_CACHE */ AVG(SALARY) FROM EMPLOYEES;
+
+-- Esta también
+SELECT /*+ RESULT_CACHE */ * FROM EMPLOYEES;
+
+-- Verificar las estadísticas de la caché
+SELECT * FROM V$RESULT_CACHE_STATISTICS;
+
+-- Ver los objetos cacheados
+SELECT * FROM V$RESULT_CACHE_OBJECTS;
+
+-- Ver el plan de ejecución (muestra si se usa RESULT CACHE)
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(SQL_ID =&gt; &#39;08hvxxy2cmcqa&#39;, FORMAT =&gt; &#39;ALLSTATS LAST&#39;));</code></pre>
+<h2 id="result_cache-en-funciones-plsql">9.5 RESULT_CACHE en funciones
+PL/SQL</h2>
+<p>La verdadera potencia: cachear los resultados de funciones
+PL/SQL.</p>
+<pre class="sql"><code class="language-sql">CREATE OR REPLACE FUNCTION CONTAR_EMPLEADOS(DEPARTAMENTO NUMBER)
+RETURN NUMBER
+RESULT_CACHE RELIES_ON (EMPLOYEES)    -- Cacheamos el resultado. Se invalida si EMPLOYEES cambia
+IS
+    NUM_EMPLE NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO NUM_EMPLE FROM EMPLOYEES
+    WHERE DEPARTMENT_ID = DEPARTAMENTO;
+    RETURN NUM_EMPLE;
+END;
+/
+
+-- Usamos la función en una consulta normal
+-- La primera ejecución calcula. Las siguientes devuelven de caché
+SELECT DEPARTMENT_NAME, CONTAR_EMPLEADOS(DEPARTMENT_ID)
+FROM DEPARTMENTS WHERE DEPARTMENT_ID &gt; 5;</code></pre>
+<p><strong>RELIES_ON:</strong> Indica a Oracle de qué tablas depende la
+función. Si alguna de esas tablas se modifica (INSERT, UPDATE, DELETE),
+la caché se invalida y la próxima llamada recalcula el resultado.</p>
+<h2 id="result_cache-dentro-de-un-paquete">9.6 RESULT_CACHE dentro de un
+paquete</h2>
+<pre class="sql"><code class="language-sql">-- En la cabecera del paquete indicamos RESULT_CACHE
+FUNCTION SALARIO_NETO(CODIGO NUMBER) RETURN NUMBER RESULT_CACHE;
+
+-- En el cuerpo implementamos con RELIES_ON
+FUNCTION SALARIO_NETO(CODIGO NUMBER) RETURN NUMBER
+RESULT_CACHE RELIES_ON(EMPLOYEES)
+IS
+    NETO NUMBER;
+BEGIN
+    SELECT SALARY - (SALARY * 15 / 100) INTO NETO
+    FROM EMPLOYEES WHERE EMPLOYEE_ID = CODIGO;
+    RETURN NETO;
+END;
+
+-- Uso en SQL:
+SELECT FIRST_NAME, SALARY, GEST_EMPLE.SALARIO_NETO(EMPLOYEE_ID) FROM EMPLOYEES;
+
+-- Verificar la caché (como SYSTEM)
+SELECT * FROM V$RESULT_CACHE_OBJECTS WHERE NAME LIKE &#39;%SALARIO_NETO%&#39;;</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-10-dbms_trace-depurar-plsql">SECCION 10: DBMS_TRACE —
+DEPURAR PL/SQL</h1>
+<h2 id="qué-es-dbms_trace">10.1 ¿Qué es DBMS_TRACE?</h2>
+<p>DBMS_TRACE es un paquete que permite activar trazas (logging
+detallado) sobre la ejecución de programas PL/SQL. Es útil para depurar
+y analizar el rendimiento: puedes ver qué líneas se ejecutaron, qué SQL
+se lanzó, cuánto tardó, etc.</p>
+<h2 id="flujo-de-trabajo-para-usar-dbms_trace">10.2 Flujo de trabajo
+para usar DBMS_TRACE</h2>
+<pre><code class="language-sql">1. Compilar el programa con la opción DEBUG
+2. Determinar el nivel de traza deseado
+3. Activar la traza
+4. Ejecutar el programa
+5. Parar la traza
+6. Interpretar los resultados</code></pre>
+<h2 id="tipos-de-traza-disponibles">10.3 Tipos de traza disponibles</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Constante</th>
+<th>Valor</th>
+<th>Qué traza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TRACE_ALL_CALLS</td>
+<td>1</td>
+<td>Todas las llamadas a subprogramas</td>
+</tr>
+<tr class="even">
+<td>TRACE_ENABLED_CALLS</td>
+<td>2</td>
+<td>Solo llamadas de programas compilados con DEBUG</td>
+</tr>
+<tr class="odd">
+<td>TRACE_ALL_EXCEPTIONS</td>
+<td>4</td>
+<td>Todas las excepciones</td>
+</tr>
+<tr class="even">
+<td>TRACE_ENABLED_EXCEPTIONS</td>
+<td>8</td>
+<td>Solo excepciones de programas con DEBUG</td>
+</tr>
+<tr class="odd">
+<td>TRACE_ALL_SQL</td>
+<td>32</td>
+<td>Todas las sentencias SQL</td>
+</tr>
+<tr class="even">
+<td>TRACE_ENABLED_SQL</td>
+<td>64</td>
+<td>Solo SQL de programas con DEBUG</td>
+</tr>
+<tr class="odd">
+<td>TRACE_ALL_LINES</td>
+<td>128</td>
+<td>Todas las líneas ejecutadas</td>
+</tr>
+<tr class="even">
+<td>TRACE_ENABLED_LINES</td>
+<td>256</td>
+<td>Solo líneas de programas con DEBUG</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Se pueden combinar sumando los valores.</strong> Por ejemplo,
+TRACE_ENABLED_SQL + TRACE_ENABLED_CALLS = 64 + 2 = 66.</p>
+<h2 id="ejemplo-completo-paso-a-paso">10.4 Ejemplo completo paso a
+paso</h2>
+<pre class="sql"><code class="language-sql">-- PASO 1: Crear el procedimiento a depurar
+CREATE OR REPLACE PROCEDURE PROC1
+IS
+    V NUMBER := 0;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(V);
+    SELECT COUNT(*) INTO V FROM EMPLOYEES;
+    DBMS_OUTPUT.PUT_LINE(V);
+END;
+/
+
+-- PASO 2: Compilar con la opción DEBUG
+ALTER PROCEDURE PROC1 COMPILE DEBUG;
+
+-- Verificar que está compilado con DEBUG
+SELECT * FROM USER_PLSQL_OBJECT_SETTINGS WHERE NAME = &#39;PROC1&#39;;
+
+-- PASO 3: Activar la traza (SQL habilitado + llamadas habilitadas)
+EXECUTE DBMS_TRACE.SET_PLSQL_TRACE(
+    DBMS_TRACE.TRACE_ENABLED_SQL + DBMS_TRACE.TRACE_ENABLED_CALLS
+);
+
+-- PASO 4: Ejecutar el procedimiento
+EXECUTE PROC1;
+
+-- PASO 5: Parar la traza
+EXECUTE DBMS_TRACE.CLEAR_PLSQL_TRACE;
+
+-- PASO 6: Consultar los resultados
+-- Las trazas se almacenan en tablas del esquema SYS
+SELECT * FROM SYS.PLSQL_TRACE_RUNS;           -- Información general de la ejecución
+SELECT * FROM SYS.PLSQL_TRACE_EVENTS;          -- Eventos detallados
+
+-- Filtrar por nuestro procedimiento y el ID de ejecución
+SELECT * FROM SYS.PLSQL_TRACE_EVENTS
+WHERE EVENT_UNIT = &#39;PROC1&#39; AND RUNID = 4;      -- Ajustar RUNID según corresponda</code></pre>
+<h2 id="quitar-el-modo-debug-tras-depurar">10.5 Quitar el modo DEBUG
+tras depurar</h2>
+<pre class="sql"><code class="language-sql">-- Volver a compilar en modo normal (sin DEBUG)
+ALTER PROCEDURE PROC1 COMPILE;
+
+-- Verificar
+SELECT * FROM USER_PLSQL_OBJECT_SETTINGS WHERE NAME = &#39;PROC1&#39;;</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-11-triggers-de-esquema-y-de-base-de-datos">SECCION 11:
+TRIGGERS DE ESQUEMA Y DE BASE DE DATOS</h1>
+<h2 id="qué-son-los-triggers-no-dml">11.1 ¿Qué son los triggers
+no-DML?</h2>
+<p>Los triggers “normales” se disparan ante operaciones DML (INSERT,
+UPDATE, DELETE) sobre tablas. Pero Oracle también permite crear triggers
+que se disparan ante otros eventos a dos niveles:</p>
+<p><strong>Triggers de ESQUEMA (SCHEMA / DDL):</strong> Se disparan
+cuando se realiza una operación DDL (CREATE, ALTER, DROP, GRANT, REVOKE,
+TRUNCATE…) en el esquema del usuario.</p>
+<p><strong>Triggers de SISTEMA (SYSTEM):</strong> Se disparan ante
+eventos de base de datos: login, logout, errores del servidor,
+inicio/parada de la base de datos, etc.</p>
+<p><strong>¿Para qué sirven en un entorno real?</strong> Para auditoría
+y control: - Registrar quién borra objetos y cuándo. - Auditar todos los
+logins a la base de datos. - Capturar errores del servidor para análisis
+posterior. - Impedir ciertas operaciones (por ejemplo, que no se puedan
+borrar tablas en producción).</p>
+<h2 id="tipos-de-triggers-ddl-schema">11.2 Tipos de triggers DDL
+(Schema)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Se dispara cuando…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ALTER</td>
+<td>Se modifica un objeto con ALTER</td>
+</tr>
+<tr class="even">
+<td>AUDIT</td>
+<td>Se asocia estadísticas a un objeto</td>
+</tr>
+<tr class="odd">
+<td>COMMENT</td>
+<td>Se añade un comentario a un objeto</td>
+</tr>
+<tr class="even">
+<td>CREATE</td>
+<td>Se crea un nuevo objeto</td>
+</tr>
+<tr class="odd">
+<td>DROP</td>
+<td>Se borra un objeto</td>
+</tr>
+<tr class="even">
+<td>RENAME</td>
+<td>Se renombra un objeto</td>
+</tr>
+<tr class="odd">
+<td>GRANT / REVOKE</td>
+<td>Se dan o quitan privilegios</td>
+</tr>
+<tr class="even">
+<td>TRUNCATE</td>
+<td>Se trunca una tabla</td>
+</tr>
+<tr class="odd">
+<td>DDL</td>
+<td>Ante CUALQUIERA de los anteriores</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sintaxis-de-triggers-ddl">11.3 Sintaxis de triggers DDL</h2>
+<pre class="sql"><code class="language-sql">-- A nivel de ESQUEMA (solo afecta al esquema del usuario)
+CREATE OR REPLACE TRIGGER nombre_trigger
+AFTER | BEFORE evento_ddl
+ON SCHEMA
+BEGIN
+    -- Acciones
+END;
+/
+
+-- A nivel de BASE DE DATOS (afecta a toda la BD, requiere privilegios de SYSTEM)
+CREATE OR REPLACE TRIGGER nombre_trigger
+AFTER | BEFORE evento_ddl
+ON DATABASE
+BEGIN
+    -- Acciones
+END;
+/</code></pre>
+<h2 id="funciones-de-atributo-disponibles-en-triggers">11.4 Funciones de
+atributo disponibles en triggers</h2>
+<p>Dentro de un trigger de esquema o sistema, Oracle proporciona
+funciones especiales para obtener información sobre el evento:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Función</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ORA_SYSEVENT</td>
+<td>Tipo de evento (DROP, CREATE, LOGON…)</td>
+</tr>
+<tr class="even">
+<td>ORA_LOGIN_USER</td>
+<td>Usuario que ha provocado el evento</td>
+</tr>
+<tr class="odd">
+<td>ORA_INSTANCE_NUM</td>
+<td>Número de instancia</td>
+</tr>
+<tr class="even">
+<td>ORA_DATABASE_NAME</td>
+<td>Nombre de la base de datos</td>
+</tr>
+<tr class="odd">
+<td>ORA_DICT_OBJ_NAME</td>
+<td>Nombre del objeto afectado</td>
+</tr>
+<tr class="even">
+<td>ORA_DICT_OBJ_TYPE</td>
+<td>Tipo del objeto afectado (TABLE, VIEW…)</td>
+</tr>
+<tr class="odd">
+<td>ORA_DICT_OBJ_OWNER</td>
+<td>Propietario del objeto afectado</td>
+</tr>
+<tr class="even">
+<td>ORA_CLIENT_IP_ADDRESS</td>
+<td>IP del cliente que se conecta</td>
+</tr>
+<tr class="odd">
+<td>ORA_SERVER_ERROR(pos)</td>
+<td>Código de error en la posición dada</td>
+</tr>
+<tr class="even">
+<td>ORA_SERVER_ERROR_MSG(pos)</td>
+<td>Mensaje de error en la posición dada</td>
+</tr>
+<tr class="odd">
+<td>ORA_SERVER_ERROR_DEPTH</td>
+<td>Número de errores en la pila</td>
+</tr>
+<tr class="even">
+<td>ORA_SQL_TXT(sql_text)</td>
+<td>Texto SQL que provocó el error</td>
+</tr>
+<tr class="odd">
+<td>ORA_IS_SERVERERROR(code)</td>
+<td>TRUE si ha ocurrido el error indicado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ejemplo-auditar-borrado-de-objetos-nivel-schema">11.5 Ejemplo:
+auditar borrado de objetos (nivel SCHEMA)</h2>
+<pre class="sql"><code class="language-sql">-- Tabla para almacenar el log de eventos
+CREATE TABLE CONTROL_LOG
+(
+    EVENTO VARCHAR2(100),
+    FECHA DATE DEFAULT SYSDATE
+);
+
+-- Trigger que se dispara cuando SE BORRA cualquier objeto en mi esquema
+CREATE OR REPLACE TRIGGER BORRAR_OBJETO
+AFTER DROP
+ON SCHEMA
+BEGIN
+    INSERT INTO CONTROL_LOG (EVENTO) VALUES (
+        &#39;BORRADO OBJETO: &#39; || ORA_DICT_OBJ_NAME ||
+        &#39; DE TIPO: &#39; || ORA_DICT_OBJ_TYPE ||
+        &#39; PROPIETARIO: &#39; || ORA_DICT_OBJ_OWNER
+    );
+END;
+/
+
+-- Probamos
+CREATE TABLE P1 (CODIGO NUMBER);   -- Creamos una tabla
+DROP TABLE P1;                      -- La borramos
+
+-- Verificamos que el trigger ha registrado el evento
+SELECT * FROM CONTROL_LOG;
+-- Resultado: &quot;BORRADO OBJETO: P1 DE TIPO: TABLE PROPIETARIO: HR&quot;</code></pre>
+<h2 id="trigger-a-nivel-de-database-requiere-system">11.6 Trigger a
+nivel de DATABASE (requiere SYSTEM)</h2>
+<p>La diferencia: ON DATABASE en lugar de ON SCHEMA. Captura eventos de
+TODOS los usuarios.</p>
+<pre class="sql"><code class="language-sql">-- Conectados como SYSTEM:
+CREATE OR REPLACE TRIGGER BORRAR_OBJETO
+AFTER DROP
+ON DATABASE
+BEGIN
+    INSERT INTO HR.CONTROL_LOG (EVENTO) VALUES (
+        &#39;BORRADO A NIVEL DATABASE: &#39; || ORA_DICT_OBJ_NAME ||
+        &#39; TIPO: &#39; || ORA_DICT_OBJ_TYPE ||
+        &#39; PROPIETARIO: &#39; || ORA_DICT_OBJ_OWNER
+    );
+END;
+/</code></pre>
+<h2 id="tipos-de-triggers-system">11.7 Tipos de triggers SYSTEM</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Se dispara cuando…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AFTER STARTUP</td>
+<td>Se abre la base de datos</td>
+</tr>
+<tr class="even">
+<td>BEFORE SHUTDOWN</td>
+<td>Antes de cerrar la base de datos</td>
+</tr>
+<tr class="odd">
+<td>AFTER SERVERERROR</td>
+<td>Cuando se produce un error</td>
+</tr>
+<tr class="even">
+<td>AFTER LOGON</td>
+<td>Cuando alguien se conecta</td>
+</tr>
+<tr class="odd">
+<td>BEFORE LOGOFF</td>
+<td>Cuando alguien se desconecta</td>
+</tr>
+<tr class="even">
+<td>AFTER SUSPEND</td>
+<td>Después de suspender una transacción</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ejemplo-auditar-todos-los-logins">11.8 Ejemplo: auditar todos
+los logins</h2>
+<pre class="sql"><code class="language-sql">-- Tabla para registrar logins
+CREATE TABLE CONTROL_LOGINS
+(
+    USUARIO VARCHAR2(100),
+    IP VARCHAR2(100),
+    FECHA DATE
+);
+
+-- Trigger que registra cada login a la base de datos
+CREATE OR REPLACE TRIGGER LOGIN
+AFTER LOGON
+ON DATABASE
+BEGIN
+    INSERT INTO CONTROL_LOGINS VALUES(
+        ORA_LOGIN_USER,            -- Quién se ha conectado
+        ORA_CLIENT_IP_ADDRESS,     -- Desde qué IP
+        SYSDATE                    -- Cuándo
+    );
+END;
+/
+
+SELECT * FROM CONTROL_LOGINS;</code></pre>
+<h2 id="ejemplo-capturar-todos-los-errores-del-servidor">11.9 Ejemplo:
+capturar todos los errores del servidor</h2>
+<pre class="sql"><code class="language-sql">-- Tabla para registrar errores
+CREATE TABLE CONTROL_ERRORES
+(
+    USUARIO VARCHAR2(100),
+    MENSAJE_ERROR VARCHAR2(100),
+    COMANDO_SQL VARCHAR2(1000),
+    FECHA DATE
+);
+
+-- Trigger que captura cualquier error de servidor
+CREATE OR REPLACE TRIGGER CAPTURAR_ERRORES
+AFTER SERVERERROR
+ON DATABASE
+DECLARE
+    SQL_TEXT ORA_NAME_LIST_T;       -- Tipo especial: tabla de VARCHAR2(64)
+    MENSAJE VARCHAR2(2000) := NULL;
+    COMANDO VARCHAR2(200) := NULL;
+BEGIN
+    -- Recorremos la pila de errores para obtener todos los mensajes
+    FOR X IN 1..ORA_SERVER_ERROR_DEPTH LOOP
+        MENSAJE := MENSAJE || ORA_SERVER_ERROR_MSG(X);
+    END LOOP;
+
+    -- Recorremos el texto SQL que provocó el error
+    FOR I IN 1..ORA_SQL_TXT(SQL_TEXT) LOOP
+        COMANDO := COMANDO || SQL_TEXT(I);
+    END LOOP;
+
+    -- Insertamos en la tabla de control
+    INSERT INTO CONTROL_ERRORES VALUES (
+        ORA_LOGIN_USER,    -- Quién provocó el error
+        MENSAJE,           -- Qué error fue
+        COMANDO,           -- Qué SQL lo causó
+        SYSDATE            -- Cuándo
+    );
+END;
+/
+
+-- Probamos provocando un error (tabla que no existe)
+SELECT * FROM XXXXX;
+
+-- Verificamos que se ha registrado
+SELECT * FROM CONTROL_ERRORES;</code></pre>
+<hr />
+<hr />
+<h1 id="seccion-12-ofuscacion-del-codigo-plsql">SECCION 12: OFUSCACION
+DEL CODIGO PL/SQL</h1>
+<h2 id="qué-es-la-ofuscación-wrapping">12.1 ¿Qué es la ofuscación
+(wrapping)?</h2>
+<p>La ofuscación permite OCULTAR el código fuente de programas PL/SQL
+para que no sea visible en las vistas del diccionario de datos (como
+USER_SOURCE). Esto es útil cuando distribuyes aplicaciones y no quieres
+que los clientes vean tu código fuente.</p>
+<p><strong>Puntos importantes:</strong> - Se puede ofuscar el código de:
+paquetes, funciones, procedimientos y tipos. - NO se pueden ofuscar
+triggers (a fecha del curso). - NO es encriptación. Es ofuscación (el
+código se transforma para que no sea legible, pero no se cifra). -
+<strong>NO HAY FORMA DE REVERTIR LA OFUSCACION.</strong> Debes guardar
+siempre el código fuente original en otro lugar. - Las herramientas de
+Export e Import de Oracle aceptan ficheros ofuscados.</p>
+<h2 id="dos-formas-de-ofuscar">12.2 Dos formas de ofuscar</h2>
+<h3 id="utilidad-wrap-línea-de-comandos">Utilidad WRAP (línea de
+comandos)</h3>
+<p>Se ejecuta desde la línea de comandos del sistema operativo. Lee un
+fichero .sql con el código fuente y genera un fichero .plb (PL/SQL
+Binary) con el código ofuscado.</p>
+<pre class="bash"><code class="language-sql">wrap iname=mi_procedimiento.sql oname=mi_procedimiento.plb</code></pre>
+<p>Luego ejecutas el fichero .plb en SQL*Plus para instalar el código
+ofuscado en la base de datos.</p>
+<h3 id="paquete-dbms_ddl">Paquete DBMS_DDL</h3>
+<p>Permite ofuscar código PL/SQL que se ha generado dinámicamente (como
+cadena de texto dentro de PL/SQL).</p>
+<pre class="sql"><code class="language-sql">-- Ejemplo conceptual:
+DECLARE
+    CODIGO VARCHAR2(4000);
+BEGIN
+    CODIGO := &#39;CREATE OR REPLACE PROCEDURE MI_PROC IS BEGIN NULL; END;&#39;;
+    DBMS_DDL.CREATE_WRAPPED(CODIGO);
+END;
+/</code></pre>
+<h2 id="ejemplo-verificar-código-ofuscado">12.3 Ejemplo: verificar
+código ofuscado</h2>
+<pre class="sql"><code class="language-sql">-- Procedimiento sin ofuscar
+CREATE OR REPLACE PROCEDURE PROC1
+IS
+    NUM_EMPLE NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO NUM_EMPLE FROM EMPLOYEES;
+    DBMS_OUTPUT.PUT_LINE(NUM_EMPLE);
+END;
+/
+
+-- Consultamos el código fuente (visible)
+SELECT * FROM USER_SOURCE WHERE NAME = &#39;PROC1&#39;;
+
+-- Después de ofuscar, USER_SOURCE mostrará algo ilegible como:
+-- &quot;a]b7Xz9^&amp;$...&quot;</code></pre>
+<hr />
+<hr />
+<h1 id="resumen-final-de-buenas-practicas">RESUMEN FINAL DE BUENAS
+PRACTICAS</h1>
+<ol type="1">
+<li><p><strong>Dependencias:</strong> Antes de modificar una tabla,
+consulta USER_DEPENDENCIES para saber qué objetos se verán afectados.
+Después de hacer cambios, recompila los objetos inválidos.</p></li>
+<li><p><strong>REF CURSORS:</strong> Úsalos cuando necesites devolver
+resultados dinámicos desde funciones, o cuando quieras reutilizar una
+misma variable cursor para diferentes consultas. SYS_REFCURSOR te ahorra
+declarar tipos.</p></li>
+<li><p><strong>Colecciones:</strong> Usa INDEX BY TABLE para trabajo
+temporal en memoria. Usa VARRAY cuando el máximo es conocido y necesitas
+almacenar en tabla. Usa NESTED TABLE cuando necesitas flexibilidad
+(DELETE) y almacenamiento en tabla.</p></li>
+<li><p><strong>BULK COLLECT:</strong> Siempre que cargues datos de una
+tabla a una colección, usa BULK COLLECT. Es MUCHO más eficiente que
+cargar fila a fila.</p></li>
+<li><p><strong>LOBs:</strong> Usa CLOB para texto largo, BLOB para
+binarios, BFILE para ficheros externos. Recuerda que EMPTY_CLOB() no es
+lo mismo que NULL. Usa DBMS_LOB para operaciones avanzadas.</p></li>
+<li><p><strong>PL/SQL Nativo:</strong> Compila como NATIVE solo si tu
+código tiene mucho PL/SQL puro y poco SQL. Recuerda recompilar después
+de cambiar PLSQL_CODE_TYPE.</p></li>
+<li><p><strong>Sobrecarga:</strong> Úsala dentro de paquetes para crear
+interfaces más limpias y reutilizables.</p></li>
+<li><p><strong>SQL Dinámico:</strong> Usa EXECUTE IMMEDIATE para casos
+simples. Usa DBMS_SQL cuando no conoces el número de columnas o
+variables en compilación. SIEMPRE usa variables bind (USING /
+BIND_VARIABLE) para rendimiento y seguridad.</p></li>
+<li><p><strong>Result Cache:</strong> Cachea funciones que se ejecutan
+frecuentemente sobre datos que cambian poco. Usa RELIES_ON para vincular
+la caché a las tablas subyacentes.</p></li>
+<li><p><strong>DBMS_TRACE:</strong> Compila con DEBUG solo para depurar,
+y recuerda quitar el DEBUG después para no afectar al
+rendimiento.</p></li>
+<li><p><strong>Triggers DDL/System:</strong> Perfectos para auditoría.
+Distingue entre ON SCHEMA (solo tu esquema) y ON DATABASE (toda la BD,
+requiere SYSTEM).</p></li>
+<li><p><strong>Ofuscación:</strong> Guarda SIEMPRE el código fuente
+original antes de ofuscar. No hay vuelta atrás.</p></li>
+</ol>
+
+
+</main>
+
+<button id="toTop" onclick="window.scrollTo({top:0})" title="Volver arriba">&#8593;</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-plsql.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

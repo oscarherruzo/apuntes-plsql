@@ -1,0 +1,18 @@
+# Definimos la imagen de base (puede ser alpine, node, etc.)
+image: alpine:latest
+
+pages:
+  stage: deploy
+  script:
+    # Aquí creamos la carpeta 'public' si no existe
+    - mkdir .public
+    # Copiamos todo el contenido de nuestro proyecto a 'public'
+    - cp -r * .public
+    - mv .public public
+  artifacts:
+    paths:
+      # GitLab buscará esta carpeta para servir el sitio
+      - public
+  only:
+    # Solo se desplegará cuando hagas push a la rama principal
+    - main
