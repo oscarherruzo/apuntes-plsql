@@ -92,6 +92,7 @@ body{
   font-size:22px;cursor:pointer;padding:4px 8px;
 }
 #searchBox{
+  display: none;
   margin-left:auto;
   background:var(--bg-card);border:1px solid var(--border);
   color:var(--text-bright);padding:8px 14px;border-radius:8px;
@@ -124,20 +125,74 @@ body{
   background:rgba(33,123,238,0.12);
 }
 .sidebar .nav-h1{
+  position: relative; 
+  cursor: pointer;
   font-weight:700;font-size:13.5px;color:var(--h1-color);
   padding:14px 20px 6px;margin-top:8px;
   text-transform:uppercase;letter-spacing:.5px;
   border-left:3px solid var(--accent);
 }
 .sidebar .nav-h1:first-child{margin-top:0}
-.sidebar .nav-h2{padding-left:28px;font-weight:500;font-size:13px}
-.sidebar .nav-h3{padding-left:40px;font-size:12px;opacity:.75}
+/* --- NUEVAS REGLAS PARA LA FLECHA DEL ACORDEÓN --- */
+
+/* Posición relativa necesaria en el h1 para alinear la flecha */
+.sidebar .nav-h1 {
+  position: relative;
+  cursor: pointer;
+  padding-right: 40px; /* Damos espacio para que el texto no pise la flecha */
+}
+
+/* Solo quitamos el cursor si NO tiene hijos */
+.sidebar .nav-h1:not(.has-children) {
+  cursor: default;
+}
+
+/* Dibujamos la flecha (cerrada, apuntando a la derecha) */
+.sidebar .nav-h1.has-children::after {
+  content: '';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--text-dim);
+  border-bottom: 2px solid var(--text-dim);
+  transform: translateY(-50%) rotate(-45deg);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Animamos la flecha cuando está abierto (apuntando hacia abajo) */
+.sidebar .nav-h1.has-children.active-folder::after {
+  transform: translateY(-50%) rotate(45deg);
+  border-color: var(--accent); /* Se ilumina con el color corporativo al abrirse */
+}
+.sidebar .nav-h2{padding-left:28px;font-weight:500;font-size:13px;display: none}
+.sidebar .nav-h3{padding-left:40px;font-size:12px;opacity:.75;display: none}
 
 /* MAIN */
-.main{
-  margin-left:300px;margin-top:60px;
-  padding:40px 48px 100px;
-  max-width:920px;
+.main {
+  /* En lugar de un margen fijo, usamos un contenedor flexible */
+  margin-top: 60px;
+  margin-left: 300px; /* Mantiene el hueco para el sidebar */
+  padding: 40px 48px 100px;
+  
+  /* Esto es lo que hace la magia del centrado */
+  max-width: 1000px;  /* Ajustamos el ancho máximo un poco más */
+  margin-right: auto; /* Empuja el contenido desde la derecha */
+  margin-left: auto;  /* Empuja el contenido desde la izquierda */
+  
+  /* Compensamos el sidebar: el centro será el centro del espacio libre */
+  position: relative;
+  left: 150px; /* Movemos el bloque a la derecha la mitad del ancho del sidebar */
+}
+
+/* Ajuste para pantallas pequeñas (móviles) para que no se rompa */
+@media(max-width:900px){
+  .main {
+    margin-left: 0;
+    left: 0;
+    padding: 24px 20px 80px;
+  }
 }
 
 /* HERO */
